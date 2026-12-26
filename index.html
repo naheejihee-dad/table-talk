@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Table Talk (테이블 토크)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            charcoal: '#1E1C1A',
+            muted: '#6E675F',
+            burgundy: '#7D2E3B',
+            sand: '#E6DFD3',
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Noto Serif KR"', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            card: '0 14px 36px -12px rgba(30, 28, 26, 0.12), 0 4px 12px -4px rgba(30, 28, 26, 0.06)',
+            soft: '0 8px 24px -8px rgba(30, 28, 26, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #FAF7F2;
+      color: #1E1C1A;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      min-height: 100dvh;
+    }
+
+    /* 3D Card Perspective & Flip */
+    .card-scene {
+      perspective: 1200px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+
+    .card-face-front {
+      transform: rotateY(180deg);
+    }
+
+    /* Mini-game card flip */
+    .mini-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .mini-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .mini-card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+
+    .mini-card-front {
+      transform: rotateY(180deg);
+    }
+
+    /* Shuffle Shake Animation */
+    @keyframes shuffleDeck {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-10px, -4px) rotate(-4deg); }
+      30% { transform: translate(12px, 2px) rotate(4.5deg); }
+      45% { transform: translate(-9px, 4px) rotate(-3deg); }
+      60% { transform: translate(9px, -3px) rotate(3deg); }
+      75% { transform: translate(-5px, 2px) rotate(-1.5deg); }
+      90% { transform: translate(4px, -1px) rotate(1deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .animate-shuffle {
+      animation: shuffleDeck 0.65s ease-in-out;
+    }
+
+    /* Subtle fade-in for screens */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen-enter {
+      animation: fadeUp 0.35s ease-out forwards;
+    }
+
+    /* Boutique diagonal line pattern for card back */
+    .card-back-pattern {
+      background-color: #7D2E3B;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(250, 247, 242, 0.06) 0px,
+          rgba(250, 247, 242, 0.06) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.1), transparent 65%);
+    }
+
+    /* Toast transition */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-burgundy/15 selection:text-burgundy">
+
+  <!-- Main Mobile Shell -->
+  <div class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 py-4">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between pb-4 pt-1 border-b border-sand">
+      <button id="homeLogoBtn" type="button" class="text-left group focus:outline-none">
+        <div class="font-serif text-xl font-semibold tracking-tight text-charcoal leading-none">
+          Table Talk
+        </div>
+        <div id="headerSubtitle" class="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+          테이블 토크
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <!-- Language Toggle -->
+        <div class="inline-flex items-center rounded-full border border-sand bg-white p-0.5 shadow-sm" role="group" aria-label="Language toggle">
+          <button id="langKrBtn" type="button" class="rounded-full px-3 py-1 text-xs font-semibold transition">
+            KR
+          </button>
+          <button id="langEnBtn" type="button" class="rounded-full px-3 py-1 text-xs font-semibold transition">
+            EN
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex flex-1 flex-col justify-center py-6">
+
+      <!-- =================================================================
+           SCREEN 1: SETUP
+      ================================================================== -->
+      <section id="screenSetup" class="screen-enter flex flex-col gap-6">
+        <div class="text-center">
+          <p class="font-serif italic text-burgundy text-sm tracking-wide">Vol. 01 · Brunch Edition</p>
+          <h1 class="mt-1.5 font-serif text-3xl font-semibold text-charcoal tracking-tight">
+            Table Talk
+          </h1>
+          <p id="setupDesc" class="mt-2 text-sm text-muted leading-relaxed break-keep">
+            게임에서 이긴 사람이 카드를 섞고, 진 사람이 답하는 대화 카드
+          </p>
+        </div>
+
+        <div class="rounded-3xl border border-sand bg-white p-5 shadow-soft flex flex-col gap-5">
+          <!-- Player Nicknames -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label id="labelPlayerA" for="inputPlayerA" class="block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted mb-1.5">
+                플레이어 A 닉네임
+              </label>
+              <input
+                id="inputPlayerA"
+                type="text"
+                maxlength="12"
+                placeholder="예: 세훈"
+                class="w-full rounded-xl border border-sand bg-ivory/60 px-3.5 py-2.5 text-sm font-medium text-charcoal placeholder:text-muted/60 focus:border-burgundy focus:bg-white focus:outline-none transition"
+              />
+            </div>
+            <div>
+              <label id="labelPlayerB" for="inputPlayerB" class="block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted mb-1.5">
+                플레이어 B 닉네임
+              </label>
+              <input
+                id="inputPlayerB"
+                type="text"
+                maxlength="12"
+                placeholder="예: 레이첼"
+                class="w-full rounded-xl border border-sand bg-ivory/60 px-3.5 py-2.5 text-sm font-medium text-charcoal placeholder:text-muted/60 focus:border-burgundy focus:bg-white focus:outline-none transition"
+              />
+            </div>
+          </div>
+
+          <!-- Category Selection -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span id="filterLabel" class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                포함할 카테고리
+              </span>
+              <span id="totalDeckCount" class="text-[11px] text-muted font-medium">
+                48 Cards
+              </span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-cat="deep" class="cat-chip rounded-xl border px-2 py-2.5 text-xs font-semibold transition active:scale-95">
+                깊은 대화
+              </button>
+              <button type="button" data-cat="debate" class="cat-chip rounded-xl border px-2 py-2.5 text-xs font-semibold transition active:scale-95">
+                밸런스
+              </button>
+              <button type="button" data-cat="truth" class="cat-chip rounded-xl border px-2 py-2.5 text-xs font-semibold transition active:scale-95">
+                진실/TMI
+              </button>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <button
+            id="startBtn"
+            type="button"
+            class="mt-1 w-full rounded-2xl bg-charcoal py-3.5 text-sm font-semibold text-ivory shadow-sm hover:bg-charcoal/90 active:scale-[0.98] transition"
+          >
+            시작하기
+          </button>
+        </div>
+
+        <p id="setupFootnote" class="text-center text-xs text-muted/80 leading-relaxed break-keep">
+          Safari 공유 메뉴 → 홈 화면에 추가하면 앱처럼 쓸 수 있어요.
+        </p>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 2: MINI-GAME (High-Low Card Draw)
+      ================================================================== -->
+      <section id="screenMiniGame" class="hidden screen-enter flex flex-col gap-6">
+        <div class="text-center">
+          <span id="roundBadge" class="inline-block rounded-full border border-sand bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-burgundy">
+            Round 01
+          </span>
+          <h2 id="miniTitle" class="mt-3 font-serif text-2xl font-semibold text-charcoal">
+            자, 그럼 시작하겠습니다!
+          </h2>
+          <p id="miniDesc" class="mt-1.5 text-sm text-muted leading-relaxed break-keep">
+            각자 카드를 탭해 더 높은 숫자가 나온 사람이 승자예요.
+          </p>
+        </div>
+
+        <!-- Two High-Low Cards -->
+        <div class="grid grid-cols-2 gap-4 my-2">
+          <!-- Player A Card -->
+          <div class="flex flex-col items-center gap-2.5">
+            <span id="miniNameA" class="text-xs font-semibold text-charcoal tracking-wide truncate max-w-full">
+              세훈
+            </span>
+            <button id="miniCardBtnA" type="button" class="card-scene h-44 w-full focus:outline-none active:scale-[0.97] transition-transform">
+              <div id="miniCardInnerA" class="mini-card-inner">
+                <div class="mini-card-face card-back-pattern border border-sand/30 shadow-card flex flex-col items-center justify-center p-3 text-ivory">
+                  <span class="font-serif italic text-lg opacity-90">Tap</span>
+                  <span class="mt-1 text-[10px] uppercase tracking-[0.18em] opacity-70">Draw</span>
+                </div>
+                <div class="mini-card-face mini-card-front bg-white border border-sand shadow-card flex flex-col items-center justify-center p-3">
+                  <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Number</span>
+                  <span id="miniNumA" class="mt-1 font-serif text-5xl font-semibold text-charcoal">?</span>
+                  <span class="mt-2 h-1 w-8 rounded-full bg-burgundy/25"></span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Player B Card -->
+          <div class="flex flex-col items-center gap-2.5">
+            <span id="miniNameB" class="text-xs font-semibold text-charcoal tracking-wide truncate max-w-full">
+              레이첼
+            </span>
+            <button id="miniCardBtnB" type="button" class="card-scene h-44 w-full focus:outline-none active:scale-[0.97] transition-transform">
+              <div id="miniCardInnerB" class="mini-card-inner">
+                <div class="mini-card-face card-back-pattern border border-sand/30 shadow-card flex flex-col items-center justify-center p-3 text-ivory">
+                  <span class="font-serif italic text-lg opacity-90">Tap</span>
+                  <span class="mt-1 text-[10px] uppercase tracking-[0.18em] opacity-70">Draw</span>
+                </div>
+                <div class="mini-card-face mini-card-front bg-white border border-sand shadow-card flex flex-col items-center justify-center p-3">
+                  <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Number</span>
+                  <span id="miniNumB" class="mt-1 font-serif text-5xl font-semibold text-charcoal">?</span>
+                  <span class="mt-2 h-1 w-8 rounded-full bg-burgundy/25"></span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Result Banner -->
+        <div id="miniGameResult" class="hidden rounded-2xl border border-burgundy/20 bg-burgundy/[0.06] p-4 text-center">
+          <p id="miniGameResultText" class="text-sm font-semibold text-burgundy leading-relaxed break-keep"></p>
+          <button
+            id="goShuffleBtn"
+            type="button"
+            class="mt-3.5 w-full rounded-xl bg-burgundy py-3 text-sm font-semibold text-ivory shadow-sm hover:bg-burgundy/90 active:scale-[0.98] transition"
+          >
+            카드 섞으러 가기
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 3: SHUFFLE & QUESTION CARD
+      ================================================================== -->
+      <section id="screenCard" class="hidden screen-enter flex flex-col gap-5">
+        <!-- Top Status Bar -->
+        <div class="flex items-center justify-between gap-2">
+          <div id="turnRoleText" class="inline-flex items-center rounded-full border border-sand bg-white px-3 py-1 text-[11px] font-semibold text-charcoal shadow-sm">
+            섞는 사람: - · 답할 사람: -
+          </div>
+          <div class="text-[11px] font-medium text-muted flex items-center gap-1.5">
+            <span id="counterLabel">남은 카드</span>
+            <span id="counterValue" class="font-semibold text-charcoal">48 / 48</span>
+          </div>
+        </div>
+
+        <!-- Turn Headline -->
+        <h2 id="turnHeadline" class="text-center font-serif text-2xl font-semibold text-charcoal leading-snug break-keep min-h-[3.8rem] flex items-center justify-center">
+          카드를 섞어주세요!
+        </h2>
+
+        <!-- 3D Question Card Stage -->
+        <div id="cardStage" class="card-scene mx-auto h-[23rem] w-full max-w-[340px]">
+          <div id="cardInner" class="card-inner">
+            <!-- CARD BACK (Tap or Shake to Shuffle) -->
+            <button
+              id="cardBackBtn"
+              type="button"
+              class="card-face card-back-pattern border border-sand/30 shadow-card flex flex-col items-center justify-between p-7 text-ivory focus:outline-none active:scale-[0.98] transition-transform"
+            >
+              <div class="w-full flex items-center justify-between text-[10px] uppercase tracking-[0.2em] opacity-75">
+                <span>Table Talk</span>
+                <span id="shakeStatusBadge" class="rounded-full border border-ivory/30 px-2 py-0.5 text-[9px] font-semibold">READY</span>
+              </div>
+
+              <div class="flex flex-col items-center text-center">
+                <div class="h-14 w-14 rounded-full border border-ivory/30 flex items-center justify-center mb-4 bg-white/5">
+                  <svg class="w-6 h-6 text-ivory/90" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                  </svg>
+                </div>
+                <p id="cardBackHint" class="text-sm font-medium leading-relaxed text-ivory/95 break-keep">
+                  핸드폰을 흔들거나<br />카드를 탭해서 섞어주세요
+                </p>
+              </div>
+
+              <div class="font-serif italic text-xs tracking-wide opacity-70">
+                Brunch Conversation Deck
+              </div>
+            </button>
+
+            <!-- CARD FRONT (Question Revealed) -->
+            <div class="card-face card-face-front bg-white border border-sand shadow-card flex flex-col justify-between p-6">
+              <!-- Category Tag & Card Number -->
+              <div class="flex items-center justify-between border-b border-sand pb-3">
+                <span id="qCategory" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy">
+                  Deep Talk
+                </span>
+                <span id="qIndex" class="font-serif text-xs text-muted italic">
+                  No. 01
+                </span>
+              </div>
+
+              <!-- Question Body -->
+              <div class="flex-1 flex flex-col items-center justify-center text-center py-3">
+                <p id="qMainText" class="text-[1.2rem] font-medium text-charcoal leading-relaxed break-keep">
+                  질문이 여기에 표시됩니다.
+                </p>
+                <p id="qSubText" class="mt-3 text-xs text-muted italic leading-relaxed break-keep">
+                  Sub-note
+                </p>
+                <button
+                  id="peekLangBtn"
+                  type="button"
+                  class="mt-4 rounded-full border border-sand bg-ivory/70 px-3.5 py-1 text-[11px] font-medium text-muted hover:border-charcoal/30 hover:text-charcoal active:scale-95 transition"
+                >
+                  영문 보기
+                </button>
+                <p id="qPeekText" class="hidden mt-2.5 text-xs text-charcoal/80 leading-relaxed break-keep px-2"></p>
+              </div>
+
+              <!-- Answer Owner Footer -->
+              <div class="border-t border-sand pt-3 flex items-center justify-between text-[11px] text-muted">
+                <span id="qDrawnBy" class="truncate max-w-[48%]">뽑은 사람: -</span>
+                <span id="qAnswerBy" class="font-semibold text-burgundy truncate max-w-[48%]">답변: -</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shuffle Controls (Before Reveal) -->
+        <div id="shuffleControls" class="flex flex-col gap-2.5 pt-1">
+          <button
+            id="tapShuffleBtn"
+            type="button"
+            class="w-full rounded-2xl bg-charcoal py-3.5 text-sm font-semibold text-ivory shadow-sm hover:bg-charcoal/90 active:scale-[0.98] transition"
+          >
+            탭해서 카드 섞고 뽑기
+          </button>
+          <button
+            id="enableShakeBtn"
+            type="button"
+            class="w-full rounded-2xl border border-sand bg-white py-2.5 text-xs font-semibold text-muted hover:text-charcoal hover:border-charcoal/25 active:scale-[0.98] transition"
+          >
+            iOS 흔들기(Shake) 감지 켜기
+          </button>
+        </div>
+
+        <!-- Answer Controls (After Reveal) -->
+        <div id="answerControls" class="hidden flex flex-col gap-2.5 pt-1">
+          <button
+            id="nextRoundBtn"
+            type="button"
+            class="w-full rounded-2xl bg-burgundy py-3.5 text-sm font-semibold text-ivory shadow-sm hover:bg-burgundy/90 active:scale-[0.98] transition"
+          >
+            답변 완료 · 다음 게임
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="pt-3 pb-1 text-center text-[11px] text-muted/70">
+      <button id="backToSetupBtn" type="button" class="underline underline-offset-4 hover:text-charcoal transition">
+        설정으로 돌아가기
+      </button>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-7 left-1/2 z-50 -translate-x-1/2 translate-y-3 opacity-0 rounded-full bg-charcoal px-4 py-2.5 text-xs font-medium text-ivory shadow-lg whitespace-nowrap max-w-[90vw] truncate"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // 1. Question Bank (48 Total: 16 Deep, 16 Debate, 16 Truth)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- DEEP TALK (16) ---
+      {
+        id: 1, cat: 'deep',
+        kr: '요즘 당신의 에너지를 가장 많이 채워주는 소소한 순간은 언제인가요?',
+        en: 'What small moment gives you the most energy lately?',
+        subKr: '거창하지 않은 일상의 기쁨에 대해 이야기해 보세요.',
+        subEn: 'Think of simple, everyday joys.'
+      },
+      {
+        id: 2, cat: 'deep',
+        kr: '누군가와 급속도로 가까워졌다고 느끼는 결정적인 포인트는 무엇인가요?',
+        en: 'What is the moment you feel yourself suddenly getting closer to someone?',
+        subKr: '대화, 침묵, 유머 코드, 혹은 태도 중에서요.',
+        subEn: 'Conversation, silence, humor, or a subtle gesture.'
+      },
+      {
+        id: 3, cat: 'deep',
+        kr: '지금의 나를 만든 가장 큰 터닝포인트 하나를 꼽는다면요?',
+        en: 'What single turning point shaped who you are today the most?',
+        subKr: '그때의 선택을 지금 다시 돌아보면 어떤 기분인가요?',
+        subEn: 'How do you feel looking back at that choice now?'
+      },
+      {
+        id: 4, cat: 'deep',
+        kr: '완벽하게 자유로운 일요일 하루가 주어진다면, 아침부터 밤까지 어떻게 보내고 싶나요?',
+        en: 'If you had a completely free Sunday, how would you spend it from morning to night?',
+        subKr: '지금 이 브런치 다음 일정으로 이어진다고 상상해 봐도 좋아요.',
+        subEn: 'Feel free to imagine it starting right after this brunch.'
+      },
+      {
+        id: 5, cat: 'deep',
+        kr: '처음 봤을 때의 인상과 지금 조금 다르게 느껴지는 상대의 점이 있나요?',
+        en: 'Is there anything about the other person that feels different from your first impression?',
+        subKr: '좋은 의미의 반전 매력을 하나 꼽아주세요.',
+        subEn: 'Share a pleasant surprise or unexpected charm.'
+      },
+      {
+        id: 6, cat: 'deep',
+        kr: '사랑이나 인간관계에서 절대 양보하고 싶지 않은 나만의 기준 하나는?',
+        en: 'What is one personal standard you never want to compromise in relationships?',
+        subKr: '이유도 함께 들려주세요.',
+        subEn: 'Share a quick story or reason behind it.'
+      },
+      {
+        id: 7, cat: 'deep',
+        kr: '지치고 힘든 날, 스스로를 위로하는 당신만의 의식(루틴)이 있나요?',
+        en: 'On an exhausting day, what is your personal ritual to comfort yourself?',
+        subKr: '음식, 음악, 산책, 혹은 누군가와의 대화.',
+        subEn: 'Food, music, a walk, or a call with someone.'
+      },
+      {
+        id: 8, cat: 'deep',
+        kr: '5년 뒤의 나에게 딱 한 문장만 보낼 수 있다면 무슨 말을 적고 싶나요?',
+        en: 'If you could send just one sentence to yourself five years from now, what would it say?',
+        subKr: '응원이어도 좋고, 질문이어도 좋아요.',
+        subEn: 'It can be encouragement or a question.'
+      },
+      {
+        id: 9, cat: 'deep',
+        kr: '내가 누군가에게 가장 자주 받는 칭찬과, 사실 가장 듣고 싶은 칭찬은 무엇인가요?',
+        en: 'What compliment do you hear most often, and which one do you actually wish to hear?',
+        subKr: '두 가지가 같아도, 달라도 재미있어요.',
+        subEn: 'It is interesting whether they match or differ.'
+      },
+      {
+        id: 10, cat: 'deep',
+        kr: '인생에서 돈이나 시간을 아끼지 않고 투자하고 싶은 영역은 무엇인가요?',
+        en: 'What area of life are you always willing to invest time or money in without hesitation?',
+        subKr: '경험, 배움, 공간, 건강, 혹은 취향.',
+        subEn: 'Experiences, learning, space, health, or taste.'
+      },
+      {
+        id: 11, cat: 'deep',
+        kr: '함께 여행을 갔을 때, “이 사람이랑 진짜 잘 맞는다”고 느끼는 순간은?',
+        en: 'While traveling together, what makes you think, “We really click”?',
+        subKr: '계획파 vs 즉흥파 외에도 사소한 포인트가 있을 거예요.',
+        subEn: 'Even beyond planner vs. spontaneous vibes.'
+      },
+      {
+        id: 12, cat: 'deep',
+        kr: '올해가 끝나기 전에 꼭 내려놓고 싶은 마음의 짐이나 습관이 있나요?',
+        en: 'Is there a habit or mental weight you want to let go of before the year ends?',
+        subKr: '가볍게 털어놓아도 좋아요.',
+        subEn: 'Keep it as light or deep as you wish.'
+      },
+      {
+        id: 13, cat: 'deep',
+        kr: '어릴 때의 나에게 “너 지금 꽤 잘 살고 있어”라고 말해줄 수 있는 부분은?',
+        en: 'What is one thing you could tell your younger self that proves you are doing well?',
+        subKr: '스스로에게 조금 관대해지는 질문입니다.',
+        subEn: 'A gentle moment to give yourself credit.'
+      },
+      {
+        id: 14, cat: 'deep',
+        kr: '대화할 때 상대의 어떤 태도나 눈빛에서 가장 큰 매력을 느끼나요?',
+        en: 'What attitude or expression draws you in the most during a conversation?',
+        subKr: '지금 이 테이블 위에서도 느낄 수 있는 걸까요?',
+        subEn: 'Maybe something you notice right here at the table.'
+      },
+      {
+        id: 15, cat: 'deep',
+        kr: '세상에서 가장 편안하게 침묵을 나눌 수 있는 사람의 특징은 무엇인가요?',
+        en: 'What makes someone easy to share a comfortable silence with?',
+        subKr: '말이 없어도 어색하지 않은 순간.',
+        subEn: 'Moments when words aren’t even needed.'
+      },
+      {
+        id: 16, cat: 'deep',
+        kr: '앞으로의 삶에서 “이것만큼은 꼭 한 번 경험해보고 싶다”는 버킷리스트 1순위는?',
+        en: 'What is the number one experience on your bucket list right now?',
+        subKr: '현실적인 것도, 조금 엉뚱한 것도 좋아요.',
+        subEn: 'Realistic or wildly ambitious—both count.'
+      },
+
+      // --- BALANCE / COUPLE DEBATE (16) ---
+      {
+        id: 17, cat: 'debate',
+        kr: '연인이 이성 친구와 단둘이 저녁 먹고 술 한잔하는 것, 어디까지 OK?',
+        en: 'Your partner having dinner and drinks one-on-one with a friend of the opposite sex: OK or not?',
+        subKr: '사전 연락이 있으면 괜찮을까요, 아니면 아예 안 될까요?',
+        subEn: 'Does a heads-up make it fine, or is it a firm no?'
+      },
+      {
+        id: 18, cat: 'debate',
+        kr: '다시 태어난다면: 나를 엄청 사랑해주는 사람 vs 내가 미치도록 사랑하는 사람',
+        en: 'If you had to choose: someone who loves you more vs. someone you love more?',
+        subKr: '솔직하게 한쪽만 골라주세요!',
+        subEn: 'No fence-sitting allowed!'
+      },
+      {
+        id: 19, cat: 'debate',
+        kr: '전 애인의 흔적(선물·사진)을 정리하지 않은 상대, 괜찮다 vs 찝찝하다',
+        en: 'Keeping gifts or old photos from an ex: totally fine vs. slightly bothered?',
+        subKr: '추억일 뿐일까요, 아니면 배려 부족일까요?',
+        subEn: 'Harmless memories or lack of consideration?'
+      },
+      {
+        id: 20, cat: 'debate',
+        kr: '싸웠을 때: 그 자리에서 바로 풀어야 직성이 풀린다 vs 하루쯤 식히고 얘기한다',
+        en: 'During an argument: resolve it immediately vs. cool off and talk tomorrow?',
+        subKr: '본인의 평소 스타일을 고르고 이유를 말해주세요.',
+        subEn: 'Pick your natural style and defend it.'
+      },
+      {
+        id: 21, cat: 'debate',
+        kr: '여행 스타일: 분 단위로 꽉 찬 알찬 일정 vs 숙소에서 딩굴거리는 느긋한 휴식',
+        en: 'Travel style: packed itinerary seeing everything vs. slow, lazy hotel relaxation?',
+        subKr: '둘의 비율이 몇 대 몇이면 가장 좋을까요?',
+        subEn: 'What ratio works best for you?'
+      },
+      {
+        id: 22, cat: 'debate',
+        kr: '연인 사이의 연락 빈도: 하루에 1~2번 굵직하게 vs 수시로 시시콜콜하게',
+        en: 'Texting frequency: 1–2 meaningful updates a day vs. constant little check-ins?',
+        subKr: '연락 스타일이 안 맞으면 얼마나 힘든지 이야기해 봐요.',
+        subEn: 'How important is matching texting energy?'
+      },
+      {
+        id: 23, cat: 'debate',
+        kr: '소개팅이나 데이트에서 더 치명적인 실수: 과하게 늦은 지각 vs 핸드폰만 보기',
+        en: 'Worse date offense: showing up very late vs. constantly checking the phone?',
+        subKr: '둘 중 하나만 용서할 수 있다면?',
+        subEn: 'If you could only forgive one, which is it?'
+      },
+      {
+        id: 24, cat: 'debate',
+        kr: '새우 껍질 까주기·깻잎 떼어주기: 다정한 배려다 vs 굳이 안 해도 된다(과하다)',
+        en: 'Peeling shrimp or helping separate food: sweet gesture vs. unnecessary?',
+        subKr: '남이 나한테 해주는 것과 내가 해주는 것 중 어느 쪽이 좋나요?',
+        subEn: 'Do you prefer giving or receiving that care?'
+      },
+      {
+        id: 25, cat: 'debate',
+        kr: '연인에게 내 핸드폰 비밀번호 공유: 떳떳하면 가능하다 vs 프라이버시는 지킨다',
+        en: 'Sharing phone passcodes in a relationship: fine if nothing to hide vs. keep privacy?',
+        subKr: '신뢰의 문제일까요, 영역의 문제일까요?',
+        subEn: 'Is it about trust or personal boundaries?'
+      },
+      {
+        id: 26, cat: 'debate',
+        kr: '10년 뒤 살고 싶은 집: 도심 한복판 시티뷰 오피스텔 vs 한적한 교외 정원 주택',
+        en: 'Dream home in 10 years: sleek city-view penthouse vs. quiet suburban house with a garden?',
+        subKr: '현실적인 관리 문제는 잠깐 잊고 선택해요.',
+        subEn: 'Ignore maintenance chores for a second!'
+      },
+      {
+        id: 27, cat: 'debate',
+        kr: '기념일 선물: 실용적으로 필요한 거 물어보고 사주기 vs 서프라이즈로 감동 주기',
+        en: 'Anniversary gift: ask what they actually need vs. surprise them completely?',
+        subKr: '실패 없는 실용파인가요, 로맨틱 서프라이즈파인가요?',
+        subEn: 'Safe & practical or romantic surprise?'
+      },
+      {
+        id: 28, cat: 'debate',
+        kr: '상대의 친구들과 함께 노는 자리: 자주 어울리면 좋다 vs 각자의 영역을 둔다',
+        en: 'Hanging out with each other’s friend groups: love mixing vs. keep separate?',
+        subKr: '이상적인 거리감은 어느 정도인가요?',
+        subEn: 'What is the ideal balance for you?'
+      },
+      {
+        id: 29, cat: 'debate',
+        kr: '평생 하나만 선택해야 한다면: 맛없는 음식과 최고의 대화 vs 최고의 음식과 침묵',
+        en: 'Pick one forever: mediocre food with amazing conversation vs. incredible food in silence?',
+        subKr: '오늘 브런치 메뉴를 보면서 진지하게 고민해 보세요.',
+        subEn: 'Think carefully while looking at our brunch!'
+      },
+      {
+        id: 30, cat: 'debate',
+        kr: '연애할 때 더 중요한 것: 유머 코드가 딱 맞음 vs 가치관과 생활 패턴이 비슷함',
+        en: 'More important in a partner: matching sense of humor vs. matching lifestyle & values?',
+        subKr: '장기적으로 봤을 때 어느 쪽이 더 클까요?',
+        subEn: 'Which one wins in the long run?'
+      },
+      {
+        id: 31, cat: 'debate',
+        kr: '둘 중 더 끌리는 데이트: 비 오는 날 실내 재즈바 vs 맑은 날 한강·공원 피크닉',
+        en: 'Pick a date: cozy indoor jazz bar on a rainy day vs. sunny park picnic?',
+        subKr: '다음 데이트 코스로 참고할지도 몰라요.',
+        subEn: 'Could be a hint for our next date.'
+      },
+      {
+        id: 32, cat: 'debate',
+        kr: '솔직한 피드백: “오늘 옷 별로야” 바로 말해주는 게 좋다 vs 그냥 예쁘다고 해준다',
+        en: 'Honest feedback: tell me if an outfit looks off vs. just hype me up?',
+        subKr: '솔직함과 다정함 사이의 미묘한 선!',
+        subEn: 'The fine line between honesty and kindness.'
+      },
+
+      // --- TRUTH / TMI (16) ---
+      {
+        id: 33, cat: 'truth',
+        kr: '최근 1년 내 가장 충동적이거나 후회했던 소비는 무엇인가요?',
+        en: 'What is your most impulsive or regrettable purchase in the past year?',
+        subKr: '가격이나 물건 이름을 솔직하게 공개해 주세요.',
+        subEn: 'Confess the item—and the mood you bought it in.'
+      },
+      {
+        id: 34, cat: 'truth',
+        kr: '오늘 나오기 전 거울을 보며 가장 신경 썼던 포인트 하나는?',
+        en: 'What one detail did you spend the most effort on before leaving today?',
+        subKr: '옷, 향수, 헤어, 혹은 시간 맞추기?',
+        subEn: 'Outfit, scent, hair, or just arriving on time?'
+      },
+      {
+        id: 35, cat: 'truth',
+        kr: '내 핸드폰 사진첩에 가장 많이 저장되어 있는 사진 유형은 무엇인가요?',
+        en: 'What type of photo takes up the most space in your camera roll?',
+        subKr: '음식, 풍경, 셀카, 메모 캡처, 혹은 반려동물.',
+        subEn: 'Food, skies, selfies, screenshots, or pets?'
+      },
+      {
+        id: 36, cat: 'truth',
+        kr: '남들은 잘 모르는 나만의 귀여운(?) 혹은 의외의 버릇이 있다면?',
+        en: 'What is a quirky or unexpected habit most people don’t know you have?',
+        subKr: '여기선 웃으면서 고백해도 안전합니다.',
+        subEn: 'Safe space to confess!'
+      },
+      {
+        id: 37, cat: 'truth',
+        kr: '인생에서 가장 부끄러웠던 흑역사나 말실수 하나만 들려주세요.',
+        en: 'Share one of your funniest embarrassing moments or slips of the tongue.',
+        subKr: '이제는 웃으며 말할 수 있는 에피소드로요.',
+        subEn: 'One you can laugh about now.'
+      },
+      {
+        id: 38, cat: 'truth',
+        kr: '최근에 검색창에 가장 마지막으로 쳐본 검색어는 무엇인가요?',
+        en: 'What was the very last thing you searched on your phone?',
+        subKr: '혹시 오늘 만날 식당 이름일까요?',
+        subEn: 'Be honest—was it this restaurant?'
+      },
+      {
+        id: 39, cat: 'truth',
+        kr: '술이나 카페인을 마시면 평소와 가장 크게 달라지는 점은?',
+        en: 'What changes the most about you when you have alcohol or too much caffeine?',
+        subKr: '말수가 많아지나요, 솔직해지나요, 아니면 졸려지나요?',
+        subEn: 'Talkative, brutally honest, or sleepy?'
+      },
+      {
+        id: 40, cat: 'truth',
+        kr: '나는 사실 이성에게 “이럴 때” 의외로 쉽게 호감을 느낀다(금사빠 포인트)?',
+        en: 'What unexpectedly makes you crush on someone right away?',
+        subKr: '목소리, 손, 웃음소리, 작은 센스 등등.',
+        subEn: 'Voice, laugh, posture, or a tiny thoughtful gesture.'
+      },
+      {
+        id: 41, cat: 'truth',
+        kr: '밤에 잠 안 올 때 주로 하는 생각이나 몰래 보는 유튜브 주제는?',
+        en: 'What do you think about or secretly watch on YouTube when you can’t sleep?',
+        subKr: '알고리즘이 알고 있는 진짜 취향을 공개해 주세요.',
+        subEn: 'Expose what your algorithm truly knows about you.'
+      },
+      {
+        id: 42, cat: 'truth',
+        kr: '지금까지 살아오면서 들었던 말 중 가장 설레거나 기분 좋았던 멘트는?',
+        en: 'What is the most flattering or heart-fluttering line anyone has ever said to you?',
+        subKr: '그때의 상황도 살짝 덧붙여 주세요.',
+        subEn: 'Give a tiny bit of context too.'
+      },
+      {
+        id: 43, cat: 'truth',
+        kr: '혼자 있을 때만 먹는 나만의 최애 야식이나 기묘한 음식 조합은?',
+        en: 'What is your guilty-pleasure late-night snack or weird food combo when alone?',
+        subKr: '절대 판정하지 않을게요.',
+        subEn: 'No judgment zone!'
+      },
+      {
+        id: 44, cat: 'truth',
+        kr: '연락을 읽고도 일부러 나중에 답장할 때, 가장 흔한 이유는 무엇인가요?',
+        en: 'When you read a message and intentionally reply later, what is the usual reason?',
+        subKr: '귀찮음, 답장 고민, 에너지 방전 중에서요.',
+        subEn: 'Tired, overthinking the reply, or just busy?'
+      },
+      {
+        id: 45, cat: 'truth',
+        kr: '내 인생에서 가장 잘한 선택이라고 생각하는 ‘작은 용기’는 무엇이었나요?',
+        en: 'What small act of courage turned out to be one of your best choices?',
+        subKr: '먼저 건넨 인사, 갑작스러운 등록, 혹은 연락 한 통.',
+        subEn: 'Saying hi first, booking a trip, or sending a text.'
+      },
+      {
+        id: 46, cat: 'truth',
+        kr: '누구에게도 말 안 했지만, 사실 은근히 자신 있는 나의 숨은 장기는?',
+        en: 'What is a secret talent you are quietly confident about?',
+        subKr: '거창하지 않고 사소한 재능일수록 재미있어요.',
+        subEn: 'The smaller and more specific, the better.'
+      },
+      {
+        id: 47, cat: 'truth',
+        kr: '오늘 이 자리에 오기 전, 혹시 살짝 걱정했거나 기대했던 점이 있나요?',
+        en: 'Before coming here today, what was one tiny worry or expectation you had?',
+        subKr: '지금은 그 마음이 어떻게 바뀌었나요?',
+        subEn: 'And how does it feel right now?'
+      },
+      {
+        id: 48, cat: 'truth',
+        kr: '내가 좋아하는 사람에게만 슬쩍 보이는 나만의 시그널이 있다면?',
+        en: 'What subtle signal do you only show around someone you truly like?',
+        subKr: '상대방이 눈치챌 수 있게 힌트를 주세요!',
+        subEn: 'Give a hint so the other person can spot it!'
+      }
+    ];
+
+    // =========================================================================
+    // 2. Bilingual UI Copy
+    // =========================================================================
+    const I18N = {
+      kr: {
+        subtitle: '테이블 토크',
+        setupDesc: '게임에서 이긴 사람이 카드를 섞고, 진 사람이 답하는 대화 카드',
+        labelA: '플레이어 A 닉네임',
+        labelB: '플레이어 B 닉네임',
+        placeholderA: '예: 세훈',
+        placeholderB: '예: 레이첼',
+        filterLabel: '포함할 카테고리',
+        cats: { deep: '깊은 대화', debate: '밸런스', truth: '진실/TMI' },
+        startBtn: '시작하기',
+        setupFootnote: 'Safari 공유 메뉴 → 홈 화면에 추가하면 앱처럼 쓸 수 있어요.',
+        roundBadge: (r) => `Round ${String(r).padStart(2, '0')}`,
+        miniTitle: '자, 그럼 시작하겠습니다!',
+        miniDesc: '각자 카드를 탭해 더 높은 숫자가 나온 사람이 승자예요.',
+        drawTie: '동점이에요! 다시 한 번 카드를 눌러주세요.',
+        drawResult: (w, l) => `${w}님 승리! 카드를 섞어 ${l}님에게 질문을 뽑아주세요.`,
+        toShuffle: '카드 섞으러 가기',
+        turnRoleShuffle: (w, l) => `섞는 사람: ${w} · 답할 사람: ${l}`,
+        turnHeadlineShuffle: (w) => `${w}님이 핸드폰을 흔들어\n카드를 섞어주세요!`,
+        turnHeadlineAnswer: (l) => `${l}님 차례예요`,
+        cardBackHint: '핸드폰을 흔들거나\n카드를 탭해서 섞어주세요',
+        tapShuffleBtn: '탭해서 카드 섞고 뽑기',
+        enableShakeBtn: 'iOS 흔들기(Shake) 감지 켜기',
+        shakeEnabled: 'SHAKE ON',
+        shakeReady: 'READY',
+        nextRoundBtn: '답변 완료 · 다음 게임',
+        counterLabel: '남은 카드',
+        drawnBy: (w) => `뽑은 사람: ${w}`,
+        answerBy: (l) => `답변: ${l}`,
+        peekOther: '영문 보기',
+        hideOther: '영문 닫기',
+        backToSetup: '설정으로 돌아가기',
+        toastMinCat: '최소 1개 이상의 카테고리를 선택해 주세요.',
+        toastShakeOn: '흔들기 감지가 활성화되었어요!',
+        toastShakeFail: '흔들기 권한을 사용할 수 없어 탭으로 진행합니다.',
+        toastReset: '모든 카드를 다 봤어요! 덱을 새로 섞을게요.',
+        toastShuffling: '카드를 섞는 중...',
+      },
+      en: {
+        subtitle: 'Brunch Card Game',
+        setupDesc: 'The winner shuffles the deck, and the loser answers the question.',
+        labelA: 'Player A Nickname',
+        labelB: 'Player B Nickname',
+        placeholderA: 'e.g., Sehun',
+        placeholderB: 'e.g., Rachel',
+        filterLabel: 'Categories',
+        cats: { deep: 'Deep Talk', debate: 'Balance', truth: 'Truth / TMI' },
+        startBtn: 'Start',
+        setupFootnote: 'Tip: Add to Home Screen via Safari Share menu for an app-like feel.',
+        roundBadge: (r) => `Round ${String(r).padStart(2, '0')}`,
+        miniTitle: "Let's get started!",
+        miniDesc: 'Each tap a card. The higher number wins this round.',
+        drawTie: "It's a tie! Tap again to redraw.",
+        drawResult: (w, l) => `${w} wins! Shuffle the deck and draw a question for ${l}.`,
+        toShuffle: 'Go to Shuffle',
+        turnRoleShuffle: (w, l) => `Shuffle: ${w} · Answer: ${l}`,
+        turnHeadlineShuffle: (w) => `${w}, shake the phone\nto shuffle the cards!`,
+        turnHeadlineAnswer: (l) => `${l}, your turn to answer!`,
+        cardBackHint: 'Shake the phone or\ntap the card to shuffle',
+        tapShuffleBtn: 'Tap to Shuffle & Draw',
+        enableShakeBtn: 'Enable iOS Shake Detection',
+        shakeEnabled: 'SHAKE ON',
+        shakeReady: 'READY',
+        nextRoundBtn: 'Done · Next Round',
+        counterLabel: 'Cards Left',
+        drawnBy: (w) => `Drawn by: ${w}`,
+        answerBy: (l) => `To answer: ${l}`,
+        peekOther: 'Peek Korean',
+        hideOther: 'Hide Korean',
+        backToSetup: 'Back to setup',
+        toastMinCat: 'Please select at least one category.',
+        toastShakeOn: 'Shake detection is now active!',
+        toastShakeFail: 'Motion permission unavailable. Use tap instead.',
+        toastReset: 'Deck complete! Reshuffling all cards.',
+        toastShuffling: 'Shuffling the deck...',
+      }
+    };
+
+    // =========================================================================
+    // 3. App State
+    // =========================================================================
+    const state = {
+      lang: 'kr',
+      playerA: '세훈',
+      playerB: '레이첼',
+      selectedCats: new Set(['deep', 'debate', 'truth']),
+      round: 1,
+      usedIds: new Set(),
+      currentCard: null,
+      shuffler: null, // Winner shuffles & draws
+      answerer: null, // Loser answers
+      drawA: null,
+      drawB: null,
+      cardFlipped: false,
+      isShuffling: false,
+      shakeEnabled: false,
+      lastShakeTime: 0,
+      peekOpen: false,
+      toastTimer: null,
+    };
+
+    // =========================================================================
+    // 4. DOM References
+    // =========================================================================
+    const els = {
+      homeLogoBtn: document.getElementById('homeLogoBtn'),
+      headerSubtitle: document.getElementById('headerSubtitle'),
+      langKrBtn: document.getElementById('langKrBtn'),
+      langEnBtn: document.getElementById('langEnBtn'),
+
+      screenSetup: document.getElementById('screenSetup'),
+      screenMiniGame: document.getElementById('screenMiniGame'),
+      screenCard: document.getElementById('screenCard'),
+
+      setupDesc: document.getElementById('setupDesc'),
+      labelPlayerA: document.getElementById('labelPlayerA'),
+      labelPlayerB: document.getElementById('labelPlayerB'),
+      inputPlayerA: document.getElementById('inputPlayerA'),
+      inputPlayerB: document.getElementById('inputPlayerB'),
+      filterLabel: document.getElementById('filterLabel'),
+      totalDeckCount: document.getElementById('totalDeckCount'),
+      catChips: document.querySelectorAll('.cat-chip'),
+      startBtn: document.getElementById('startBtn'),
+      setupFootnote: document.getElementById('setupFootnote'),
+
+      roundBadge: document.getElementById('roundBadge'),
+      miniTitle: document.getElementById('miniTitle'),
+      miniDesc: document.getElementById('miniDesc'),
+      miniNameA: document.getElementById('miniNameA'),
+      miniNameB: document.getElementById('miniNameB'),
+      miniCardBtnA: document.getElementById('miniCardBtnA'),
+      miniCardBtnB: document.getElementById('miniCardBtnB'),
+      miniCardInnerA: document.getElementById('miniCardInnerA'),
+      miniCardInnerB: document.getElementById('miniCardInnerB'),
+      miniNumA: document.getElementById('miniNumA'),
+      miniNumB: document.getElementById('miniNumB'),
+      miniGameResult: document.getElementById('miniGameResult'),
+      miniGameResultText: document.getElementById('miniGameResultText'),
+      goShuffleBtn: document.getElementById('goShuffleBtn'),
+
+      turnRoleText: document.getElementById('turnRoleText'),
+      counterLabel: document.getElementById('counterLabel'),
+      counterValue: document.getElementById('counterValue'),
+      turnHeadline: document.getElementById('turnHeadline'),
+      cardStage: document.getElementById('cardStage'),
+      cardInner: document.getElementById('cardInner'),
+      cardBackBtn: document.getElementById('cardBackBtn'),
+      shakeStatusBadge: document.getElementById('shakeStatusBadge'),
+      cardBackHint: document.getElementById('cardBackHint'),
+      qCategory: document.getElementById('qCategory'),
+      qIndex: document.getElementById('qIndex'),
+      qMainText: document.getElementById('qMainText'),
+      qSubText: document.getElementById('qSubText'),
+      peekLangBtn: document.getElementById('peekLangBtn'),
+      qPeekText: document.getElementById('qPeekText'),
+      qDrawnBy: document.getElementById('qDrawnBy'),
+      qAnswerBy: document.getElementById('qAnswerBy'),
+
+      shuffleControls: document.getElementById('shuffleControls'),
+      tapShuffleBtn: document.getElementById('tapShuffleBtn'),
+      enableShakeBtn: document.getElementById('enableShakeBtn'),
+      answerControls: document.getElementById('answerControls'),
+      nextRoundBtn: document.getElementById('nextRoundBtn'),
+      backToSetupBtn: document.getElementById('backToSetupBtn'),
+
+      toast: document.getElementById('toast'),
+    };
+
+    // =========================================================================
+    // 5. Helpers
+    // =========================================================================
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.remove('opacity-0', 'translate-y-3');
+      els.toast.classList.add('opacity-100', 'translate-y-0');
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        els.toast.classList.add('opacity-0', 'translate-y-3');
+        els.toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function showScreen(target) {
+      els.screenSetup.classList.add('hidden');
+      els.screenMiniGame.classList.add('hidden');
+      els.screenCard.classList.add('hidden');
+      target.classList.remove('hidden');
+      // Retrigger enter animation cleanly
+      target.classList.remove('screen-enter');
+      void target.offsetWidth;
+      target.classList.add('screen-enter');
+    }
+
+    function getPool() {
+      return QUESTIONS.filter((q) => state.selectedCats.has(q.cat));
+    }
+
+    function updateCounter() {
+      const pool = getPool();
+      const total = pool.length || QUESTIONS.length;
+      const played = Array.from(state.usedIds).filter((id) => {
+        const q = QUESTIONS.find((x) => x.id === id);
+        return q && state.selectedCats.has(q.cat);
+      }).length;
+      const remaining = Math.max(0, total - played);
+      els.counterValue.textContent = `${remaining} / ${total}`;
+      els.totalDeckCount.textContent = `${total} Cards`;
+    }
+
+    function applyLanguage() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang === 'kr' ? 'ko' : 'en';
+
+      // Header lang buttons
+      if (state.lang === 'kr') {
+        els.langKrBtn.className = 'rounded-full px-3 py-1 text-xs font-semibold bg-charcoal text-ivory transition';
+        els.langEnBtn.className = 'rounded-full px-3 py-1 text-xs font-semibold text-muted hover:text-charcoal transition';
+      } else {
+        els.langEnBtn.className = 'rounded-full px-3 py-1 text-xs font-semibold bg-charcoal text-ivory transition';
+        els.langKrBtn.className = 'rounded-full px-3 py-1 text-xs font-semibold text-muted hover:text-charcoal transition';
+      }
+
+      els.headerSubtitle.textContent = t.subtitle;
+      els.setupDesc.textContent = t.setupDesc;
+      els.labelPlayerA.textContent = t.labelA;
+      els.labelPlayerB.textContent = t.labelB;
+      els.inputPlayerA.placeholder = t.placeholderA;
+      els.inputPlayerB.placeholder = t.placeholderB;
+      els.filterLabel.textContent = t.filterLabel;
+      els.startBtn.textContent = t.startBtn;
+      els.setupFootnote.textContent = t.setupFootnote;
+      els.backToSetupBtn.textContent = t.backToSetup;
+
+      els.catChips.forEach((chip) => {
+        const cat = chip.dataset.cat;
+        chip.textContent = t.cats[cat];
+        if (state.selectedCats.has(cat)) {
+          chip.className = 'cat-chip rounded-xl border border-burgundy bg-burgundy text-ivory px-2 py-2.5 text-xs font-semibold shadow-sm transition active:scale-95';
+        } else {
+          chip.className = 'cat-chip rounded-xl border border-sand bg-ivory/60 text-muted px-2 py-2.5 text-xs font-semibold hover:text-charcoal transition active:scale-95';
+        }
+      });
+
+      els.roundBadge.textContent = t.roundBadge(state.round);
+      els.miniTitle.textContent = t.miniTitle;
+      els.miniDesc.textContent = t.miniDesc;
+      els.goShuffleBtn.textContent = t.toShuffle;
+
+      els.counterLabel.textContent = t.counterLabel;
+      els.cardBackHint.innerHTML = t.cardBackHint.replace('\n', '<br />');
+      els.tapShuffleBtn.textContent = t.tapShuffleBtn;
+      els.enableShakeBtn.textContent = t.enableShakeBtn;
+      els.shakeStatusBadge.textContent = state.shakeEnabled ? t.shakeEnabled : t.shakeReady;
+      els.nextRoundBtn.textContent = t.nextRoundBtn;
+
+      if (state.shuffler && state.answerer) {
+        els.miniGameResultText.textContent = t.drawResult(state.shuffler, state.answerer);
+        els.turnRoleText.textContent = t.turnRoleShuffle(state.shuffler, state.answerer);
+        if (state.cardFlipped) {
+          els.turnHeadline.textContent = t.turnHeadlineAnswer(state.answerer);
+        } else {
+          els.turnHeadline.innerHTML = t.turnHeadlineShuffle(state.shuffler).replace('\n', '<br />');
+        }
+      }
+
+      if (state.currentCard) {
+        renderCardContent(state.currentCard);
+      }
+      updateCounter();
+    }
+
+    function drawRandomCard() {
+      const pool = getPool();
+      let available = pool.filter((q) => !state.usedIds.has(q.id));
+      if (available.length === 0) {
+        pool.forEach((q) => state.usedIds.delete(q.id));
+        available = pool;
+        showToast(I18N[state.lang].toastReset);
+      }
+      const picked = available[Math.floor(Math.random() * available.length)];
+      state.usedIds.add(picked.id);
+      state.currentCard = picked;
+      return picked;
+    }
+
+    function renderCardContent(card) {
+      const t = I18N[state.lang];
+      els.qCategory.textContent = t.cats[card.cat];
+      els.qIndex.textContent = `No. ${String(card.id).padStart(2, '0')}`;
+      els.qMainText.textContent = state.lang === 'kr' ? card.kr : card.en;
+      els.qSubText.textContent = state.lang === 'kr' ? card.subKr : card.subEn;
+      els.qPeekText.textContent = state.lang === 'kr' ? card.en : card.kr;
+      els.peekLangBtn.textContent = state.peekOpen ? t.hideOther : t.peekOther;
+      els.qPeekText.classList.toggle('hidden', !state.peekOpen);
+      els.qDrawnBy.textContent = t.drawnBy(state.shuffler);
+      els.qAnswerBy.textContent = t.answerBy(state.answerer);
+    }
+
+    // =========================================================================
+    // 6. Screen Flows
+    // =========================================================================
+    function openMiniGame() {
+      const t = I18N[state.lang];
+      state.drawA = null;
+      state.drawB = null;
+      state.shuffler = null;
+      state.answerer = null;
+
+      els.roundBadge.textContent = t.roundBadge(state.round);
+      els.miniNameA.textContent = state.playerA;
+      els.miniNameB.textContent = state.playerB;
+      els.miniNumA.textContent = '?';
+      els.miniNumB.textContent = '?';
+      els.miniCardInnerA.classList.remove('is-flipped');
+      els.miniCardInnerB.classList.remove('is-flipped');
+      els.miniGameResult.classList.add('hidden');
+      showScreen(els.screenMiniGame);
+    }
+
+    function resolveMiniGame() {
+      const t = I18N[state.lang];
+      if (state.drawA === state.drawB) {
+        showToast(t.drawTie);
+        setTimeout(() => {
+          state.drawA = null;
+          state.drawB = null;
+          els.miniCardInnerA.classList.remove('is-flipped');
+          els.miniCardInnerB.classList.remove('is-flipped');
+        }, 900);
+        return;
+      }
+
+      const winner = state.drawA > state.drawB ? state.playerA : state.playerB;
+      const loser = state.drawA > state.drawB ? state.playerB : state.playerA;
+
+      state.shuffler = winner;
+      state.answerer = loser;
+      els.miniGameResultText.textContent = t.drawResult(winner, loser);
+      els.miniGameResult.classList.remove('hidden');
+    }
+
+    function openCardScreen() {
+      const t = I18N[state.lang];
+      state.cardFlipped = false;
+      state.isShuffling = false;
+      state.peekOpen = false;
+      els.cardInner.classList.remove('is-flipped');
+      els.shuffleControls.classList.remove('hidden');
+      els.answerControls.classList.add('hidden');
+      els.qPeekText.classList.add('hidden');
+
+      els.turnRoleText.textContent = t.turnRoleShuffle(state.shuffler, state.answerer);
+      els.turnHeadline.innerHTML = t.turnHeadlineShuffle(state.shuffler).replace('\n', '<br />');
+
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function' && !state.shakeEnabled) {
+        els.enableShakeBtn.classList.remove('hidden');
+      } else {
+        els.enableShakeBtn.classList.add('hidden');
+      }
+
+      updateCounter();
+      showScreen(els.screenCard);
+    }
+
+    function triggerShuffleAndReveal() {
+      if (state.isShuffling || state.cardFlipped) return;
+      const t = I18N[state.lang];
+      state.isShuffling = true;
+      showToast(t.toastShuffling);
+
+      // Optional haptic nudge on supported devices
+      if (navigator.vibrate) {
+        navigator.vibrate([30, 40, 30]);
+      }
+
+      els.cardStage.classList.remove('animate-shuffle');
+      void els.cardStage.offsetWidth;
+      els.cardStage.classList.add('animate-shuffle');
+
+      setTimeout(() => {
+        els.cardStage.classList.remove('animate-shuffle');
+        const card = drawRandomCard();
+        state.peekOpen = false;
+        renderCardContent(card);
+
+        state.cardFlipped = true;
+        els.cardInner.classList.add('is-flipped');
+        els.turnHeadline.textContent = t.turnHeadlineAnswer(state.answerer);
+
+        els.shuffleControls.classList.add('hidden');
+        els.answerControls.classList.remove('hidden');
+        updateCounter();
+        state.isShuffling = false;
+      }, 660);
+    }
+
+    // =========================================================================
+    // 7. Device Motion (Shake Detection)
+    // =========================================================================
+    function handleDeviceMotion(event) {
+      if (els.screenCard.classList.contains('hidden')) return;
+      if (state.cardFlipped || state.isShuffling) return;
+
+      const acc = event.accelerationIncludingGravity;
+      if (!acc) return;
+
+      const magnitude = Math.sqrt(
+        (acc.x || 0) * (acc.x || 0) +
+        (acc.y || 0) * (acc.y || 0) +
+        (acc.z || 0) * (acc.z || 0)
+      );
+
+      const now = Date.now();
+      if (magnitude > 23 && now - state.lastShakeTime > 1200) {
+        state.lastShakeTime = now;
+        triggerShuffleAndReveal();
+      }
+    }
+
+    async function requestShakePermission() {
+      const t = I18N[state.lang];
+      try {
+        if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+          const res = await DeviceMotionEvent.requestPermission();
+          if (res === 'granted') {
+            window.addEventListener('devicemotion', handleDeviceMotion);
+            state.shakeEnabled = true;
+            els.shakeStatusBadge.textContent = t.shakeEnabled;
+            els.enableShakeBtn.classList.add('hidden');
+            showToast(t.toastShakeOn);
+          } else {
+            showToast(t.toastShakeFail);
+          }
+        } else {
+          window.addEventListener('devicemotion', handleDeviceMotion);
+          state.shakeEnabled = true;
+          els.shakeStatusBadge.textContent = t.shakeEnabled;
+          els.enableShakeBtn.classList.add('hidden');
+          showToast(t.toastShakeOn);
+        }
+      } catch (err) {
+        showToast(t.toastShakeFail);
+      }
+    }
+
+    // =========================================================================
+    // 8. Event Listeners
+    // =========================================================================
+    els.langKrBtn.addEventListener('click', () => {
+      state.lang = 'kr';
+      applyLanguage();
+    });
+
+    els.langEnBtn.addEventListener('click', () => {
+      state.lang = 'en';
+      applyLanguage();
+    });
+
+    els.catChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const cat = chip.dataset.cat;
+        if (state.selectedCats.has(cat)) {
+          if (state.selectedCats.size === 1) {
+            showToast(I18N[state.lang].toastMinCat);
+            return;
+          }
+          state.selectedCats.delete(cat);
+        } else {
+          state.selectedCats.add(cat);
+        }
+        applyLanguage();
+      });
+    });
+
+    els.startBtn.addEventListener('click', () => {
+      const a = els.inputPlayerA.value.trim();
+      const b = els.inputPlayerB.value.trim();
+      state.playerA = a || (state.lang === 'kr' ? '세훈' : 'Player A');
+      state.playerB = b || (state.lang === 'kr' ? '레이첼' : 'Player B');
+      state.round = 1;
+      state.usedIds.clear();
+      state.currentCard = null;
+      openMiniGame();
+    });
+
+    els.miniCardBtnA.addEventListener('click', () => {
+      if (state.drawA !== null) return;
+      state.drawA = Math.floor(Math.random() * 13) + 1;
+      els.miniNumA.textContent = state.drawA;
+      els.miniCardInnerA.classList.add('is-flipped');
+      if (state.drawB !== null) {
+        setTimeout(resolveMiniGame, 420);
+      }
+    });
+
+    els.miniCardBtnB.addEventListener('click', () => {
+      if (state.drawB !== null) return;
+      state.drawB = Math.floor(Math.random() * 13) + 1;
+      els.miniNumB.textContent = state.drawB;
+      els.miniCardInnerB.classList.add('is-flipped');
+      if (state.drawA !== null) {
+        setTimeout(resolveMiniGame, 420);
+      }
+    });
+
+    els.goShuffleBtn.addEventListener('click', openCardScreen);
+    els.cardBackBtn.addEventListener('click', triggerShuffleAndReveal);
+    els.tapShuffleBtn.addEventListener('click', triggerShuffleAndReveal);
+    els.enableShakeBtn.addEventListener('click', requestShakePermission);
+
+    els.peekLangBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.peekOpen = !state.peekOpen;
+      if (state.currentCard) renderCardContent(state.currentCard);
+    });
+
+    els.nextRoundBtn.addEventListener('click', () => {
+      state.round += 1;
+      openMiniGame();
+    });
+
+    els.backToSetupBtn.addEventListener('click', () => {
+      showScreen(els.screenSetup);
+    });
+
+    els.homeLogoBtn.addEventListener('click', () => {
+      showScreen(els.screenSetup);
+    });
+
+    // Attach passive shake listener for non-iOS browsers that allow it directly
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission !== 'function') {
+      window.addEventListener('devicemotion', handleDeviceMotion);
+      state.shakeEnabled = true;
+    }
+
+    // Initialize UI
+    applyLanguage();
+  </script>
+</body>
+</html>
