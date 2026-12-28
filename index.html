@@ -1,1361 +1,1047 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<link rel="apple-touch-icon" href="icon.png">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Table Talk (테이블 토크)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ivory: '#FAF7F2',
-            charcoal: '#1E1C1A',
-            muted: '#6E675F',
-            burgundy: '#7D2E3B',
-            sand: '#E6DFD3',
-          },
-          fontFamily: {
-            sans: ['"Inter"', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            serif: ['"Playfair Display"', '"Noto Serif KR"', 'Georgia', 'serif'],
-          },
-          boxShadow: {
-            card: '0 14px 36px -12px rgba(30, 28, 26, 0.12), 0 4px 12px -4px rgba(30, 28, 26, 0.06)',
-            soft: '0 8px 24px -8px rgba(30, 28, 26, 0.08)',
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    html, body {
-      background-color: #FAF7F2;
-      color: #1E1C1A;
-      -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: none;
-    }
+<meta name="apple-mobile-web-app-title" content="Table Talk" />
+<link rel="apple-touch-icon" href="icon.png" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Table Talk (테이블 토크)</title>
+<meta name="theme-color" content="#FAF7F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Table Talk" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans KR,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.bottom-7{bottom:1.75rem}.left-1\/2{left:50%}.z-50{z-index:50}.col-span-3{grid-column:span 3/span 3}.-m-2{margin:-.5rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-\[22rem\]{height:22rem}.max-h-44{max-height:11rem}.max-h-56{max-height:14rem}.max-h-\[84dvh\]{max-height:84dvh}.min-h-\[3\.5rem\]{min-height:3.5rem}.min-h-\[4rem\]{min-height:4rem}.min-h-dvh{min-height:100dvh}.w-14{width:3.5rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[340px\]{max-width:340px}.max-w-\[90vw\]{max-width:90vw}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.self-start{align-self:flex-start}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.break-words{overflow-wrap:break-word}.break-keep{word-break:keep-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-burgundy{--tw-border-opacity:1;border-color:rgb(125 46 59/var(--tw-border-opacity,1))}.border-ivory\/30{border-color:hsla(38,44%,96%,.3)}.border-ivory\/40{border-color:hsla(38,44%,96%,.4)}.border-sand{--tw-border-opacity:1;border-color:rgb(230 223 211/var(--tw-border-opacity,1))}.border-sand\/30{border-color:hsla(38,28%,86%,.3)}.bg-burgundy{--tw-bg-opacity:1;background-color:rgb(125 46 59/var(--tw-bg-opacity,1))}.bg-burgundy\/10{background-color:rgba(125,46,59,.1)}.bg-charcoal{--tw-bg-opacity:1;background-color:rgb(30 28 26/var(--tw-bg-opacity,1))}.bg-ivory\/60{background-color:hsla(38,44%,96%,.6)}.bg-ivory\/70{background-color:hsla(38,44%,96%,.7)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.p-0\.5{padding:.125rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-1{padding-bottom:.25rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:Inter,Noto Sans KR,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,sans-serif}.font-serif{font-family:Playfair Display,"Noto Serif KR",Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.text-burgundy{--tw-text-opacity:1;color:rgb(125 46 59/var(--tw-text-opacity,1))}.text-charcoal\/80{color:rgba(30,28,26,.8)}.text-ivory{--tw-text-opacity:1;color:rgb(250 247 242/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(110 103 95/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-80{opacity:.8}.shadow-card{--tw-shadow:0 14px 36px -12px rgba(30,28,26,.12),0 4px 12px -4px rgba(30,28,26,.06);--tw-shadow-colored:0 14px 36px -12px var(--tw-shadow-color),0 4px 12px -4px var(--tw-shadow-color)}.shadow-card,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-soft{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-soft{--tw-shadow:0 8px 24px -8px rgba(30,28,26,.08);--tw-shadow-colored:0 8px 24px -8px var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.placeholder\:text-muted\/60::-moz-placeholder{color:hsla(32,7%,40%,.6)}.placeholder\:text-muted\/60::placeholder{color:hsla(32,7%,40%,.6)}.focus\:border-burgundy:focus{--tw-border-opacity:1;border-color:rgb(125 46 59/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.98\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}.disabled\:opacity-40:disabled{opacity:.4}</style>
+<style>
+  html, body { background:#FAF7F2; color:#1E1C1A; -webkit-tap-highlight-color:transparent; overscroll-behavior-y:none; }
+  body { padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); min-height:100dvh; }
+  button { touch-action:manipulation; }
+  [hidden] { display:none !important; }
 
-    body {
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      min-height: 100dvh;
-    }
+  .card-scene { perspective:1200px; }
+  .card-inner { position:relative; width:100%; height:100%; transition:transform .7s cubic-bezier(.22,1,.36,1); transform-style:preserve-3d; }
+  .card-inner.is-flipped { transform:rotateY(180deg); }
+  .card-face { position:absolute; inset:0; width:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:1.5rem; }
+  .card-face-front { transform:rotateY(180deg); }
+  .card-back-pattern { background-color:#7D2E3B; background-image:repeating-linear-gradient(45deg,rgba(250,247,242,.06) 0 1px,transparent 1px 12px),radial-gradient(circle at 50% 30%,rgba(255,255,255,.1),transparent 65%); }
+  @keyframes shuffleDeck { 15%{transform:translate(-10px,-4px) rotate(-4deg)} 30%{transform:translate(12px,2px) rotate(4.5deg)} 45%{transform:translate(-9px,4px) rotate(-3deg)} 60%{transform:translate(9px,-3px) rotate(3deg)} 75%{transform:translate(-5px,2px) rotate(-1.5deg)} }
+  .animate-shuffle { animation:shuffleDeck .65s ease-in-out; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} }
+  .screen-enter { animation:fadeUp .35s ease-out; }
 
-    /* 3D Card Perspective & Flip */
-    .card-scene {
-      perspective: 1200px;
-    }
+  .avatar {
+    display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:50%;
+    background-color:#F1EADD;
+    background-image:url('avatars.jpg');
+    background-repeat:no-repeat;
+    background-size: 465% auto;
+    flex-shrink:0;
+  }
 
-    .card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
+  dialog { border:0; padding:0; margin:auto; border-radius:1.5rem; background:#fff; color:#1E1C1A; width:min(92vw,360px); }
+  dialog::backdrop { background:rgba(30,28,26,.55); }
+  #avatarGrid button { position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 4px; border-radius:16px; font-size:12px; font-weight:600; border:2px solid transparent; }
+  #avatarGrid button[aria-pressed=true] { border-color:#7D2E3B; background:rgba(125,46,59,.07); }
+  #avatarGrid button:disabled .avatar { filter:grayscale(1); opacity:.35; }
+  #avatarGrid .taken { position:absolute; top:38px; left:4px; right:4px; text-align:center; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
-    .card-inner.is-flipped {
-      transform: rotateY(180deg);
-    }
-
-    .card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1.5rem;
-    }
-
-    .card-face-front {
-      transform: rotateY(180deg);
-    }
-
-    /* Mini-game card flip */
-    .mini-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-
-    .mini-card-inner.is-flipped {
-      transform: rotateY(180deg);
-    }
-
-    .mini-card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1.25rem;
-    }
-
-    .mini-card-front {
-      transform: rotateY(180deg);
-    }
-
-    /* Shuffle Shake Animation */
-    @keyframes shuffleDeck {
-      0% { transform: translate(0, 0) rotate(0deg); }
-      15% { transform: translate(-10px, -4px) rotate(-4deg); }
-      30% { transform: translate(12px, 2px) rotate(4.5deg); }
-      45% { transform: translate(-9px, 4px) rotate(-3deg); }
-      60% { transform: translate(9px, -3px) rotate(3deg); }
-      75% { transform: translate(-5px, 2px) rotate(-1.5deg); }
-      90% { transform: translate(4px, -1px) rotate(1deg); }
-      100% { transform: translate(0, 0) rotate(0deg); }
-    }
-
-    .animate-shuffle {
-      animation: shuffleDeck 0.65s ease-in-out;
-    }
-
-    /* Subtle fade-in for screens */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .screen-enter {
-      animation: fadeUp 0.35s ease-out forwards;
-    }
-
-    /* Boutique diagonal line pattern for card back */
-    .card-back-pattern {
-      background-color: #7D2E3B;
-      background-image:
-        repeating-linear-gradient(
-          45deg,
-          rgba(250, 247, 242, 0.06) 0px,
-          rgba(250, 247, 242, 0.06) 1px,
-          transparent 1px,
-          transparent 12px
-        ),
-        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.1), transparent 65%);
-    }
-
-    /* Toast transition */
-    #toast {
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-  </style>
+  /* ---- Whack-a-mole ---- */
+  #game { position:fixed; inset:0; z-index:40; display:grid; grid-template-rows:1fr 48px 1fr; background:#1E1C1A; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .side { display:flex; min-height:0; gap:3px; }
+  .side.far { transform:rotate(180deg); }
+  .zone { position:relative; flex:1; min-width:0; display:flex; flex-direction:column; background:var(--ground); color:#fff; overflow:hidden; }
+  .holes { flex:1; min-height:0; display:grid; grid-template-columns:repeat(var(--cols),1fr); grid-template-rows:repeat(var(--rows),1fr); padding:8px 6px 0; gap:4px; }
+  .hole { position:relative; display:flex; align-items:flex-end; justify-content:center; container-type:size; min-height:0; }
+  .pit { position:relative; width:min(100cqw,100cqh,128px); height:min(100cqw,100cqh,128px); overflow:hidden; border-radius:0 0 46% 46% / 0 0 24% 24%; }
+  .pit::before { content:''; position:absolute; left:4%; right:4%; bottom:0; height:34%; border-radius:50%; background:rgba(0,0,0,.42); }
+  .mole { position:absolute; left:12%; width:76%; top:4%; height:100%; border-radius:48% 48% 0 0; background:#8A5F42; transform:translateY(104%); transition:transform .13s ease-out; }
+  .mole.up { transform:none; }
+  .mole::before, .mole::after { content:''; position:absolute; bottom:10%; width:24%; height:15%; border-radius:50%; background:#F0C3A6; }
+  .mole::before { left:4%; } .mole::after { right:4%; }
+  .mole .avatar { position:absolute; left:10%; top:7%; width:80%; aspect-ratio:1; border:2px solid #F0D9C4; }
+  .mole.hit { transform:translateY(16%) scale(1.12,.72); transition-duration:.07s; }
+  .pop { position:absolute; left:0; right:0; top:4%; z-index:2; text-align:center; font-weight:900; font-size:26px; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.45); pointer-events:none; animation:pop .6s ease-out forwards; }
+  .pop.bad { color:#FFD0CC; }
+  @keyframes pop { from{transform:translateY(12px) scale(.6)} 30%{transform:translateY(0) scale(1.25)} to{transform:translateY(-14px);opacity:0} }
+  .zone.oops { animation:oops .25s; }
+  @keyframes oops { 25%{translate:-6px 0} 75%{translate:6px 0} }
+  .plate { display:flex; align-items:center; gap:8px; padding:6px 12px 9px; font-weight:700; font-size:14px; }
+  .plate .score { margin-left:auto; font-size:26px; line-height:1; font-variant-numeric:tabular-nums; }
+  .cover { position:absolute; inset:0; z-index:3; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:12px; text-align:center; background:var(--ground); color:#fff; word-break:keep-all; }
+  .cover .cta { margin-top:4px; border-radius:99px; background:#fff; color:#1E1C1A; padding:9px 18px; font-weight:700; font-size:14px; }
+  .cover.ready .cta { background:transparent; color:#fff; box-shadow:inset 0 0 0 2px #fff; }
+  #strip { position:relative; display:flex; align-items:center; justify-content:space-between; padding:0 16px; color:#FAF7F2; font-weight:700; font-variant-numeric:tabular-nums; }
+  #strip .t { font-size:22px; min-width:44px; text-align:center; }
+  #strip .t:last-child { transform:rotate(180deg); }
+  #strip.hurry .t { color:#FF9C8F; }
+  #timeBar { position:absolute; left:0; right:0; bottom:0; height:4px; background:#E8B04A; }
+  #count { position:absolute; inset:0; z-index:5; display:flex; align-items:center; justify-content:center; pointer-events:none; font-weight:900; font-size:120px; color:#fff; text-shadow:0 6px 0 rgba(0,0,0,.35); }
+  #count span { animation:countIn .3s ease-out; }
+  @keyframes countIn { from{transform:scale(1.8);opacity:0} }
+  /* ---- rating ---- */
+  .rate { flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:12px 8px; text-align:center; word-break:keep-all; }
+  .rate .opts { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; max-width:310px; }
+  .rate .opts button { width:52px; height:60px; border-radius:14px; background:rgba(255,255,255,.95); color:#1E1C1A; font-weight:800; font-size:15px; line-height:1.25; touch-action:none; }
+  .rate .opts button:active { transform:scale(.92); }
+  .rate.done .opts button { background:rgba(255,255,255,.35); color:#fff; }
+  .rate .big { font-size:84px; font-weight:900; line-height:1; animation:countIn .3s ease-out; }
+  /* ---- final ---- */
+  .duel { display:flex; justify-content:center; gap:28px; }
+  .duel > div { display:flex; flex-direction:column; align-items:center; gap:10px; max-width:130px; font-weight:700; }
+  .duel .avatar { animation:spot .5s steps(1) infinite; }
+  .duel > div:last-child .avatar { animation-delay:-.25s; }
+  @keyframes spot { 0%{box-shadow:0 0 0 7px #7D2E3B;opacity:1} 50%{box-shadow:none;opacity:.45} }
+  .wheelBox { position:relative; width:270px; height:270px; margin:0 auto; }
+  .wheelBox::before { content:''; position:absolute; z-index:2; left:50%; top:-8px; margin-left:-13px; border:13px solid transparent; border-top:24px solid #1E1C1A; border-bottom:0; }
+  #wheel { width:100%; height:100%; display:block; }
+  @media (prefers-reduced-motion:reduce) { .screen-enter,.animate-shuffle,.zone.oops,#count span,.duel .avatar { animation:none } .card-inner { transition-duration:.01s } }
+</style>
 </head>
-<body class="font-sans antialiased selection:bg-burgundy/15 selection:text-burgundy">
+<body class="font-sans antialiased">
+<div class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 py-4">
+  <header class="flex items-center justify-between border-b border-sand pb-4 pt-1">
+    <button id="homeBtn" type="button" class="text-left">
+      <div class="font-serif text-xl font-semibold leading-none tracking-tight">Table Talk</div>
+      <div data-t="subtitle" class="mt-1 text-[11px] font-medium text-muted"></div>
+    </button>
+    <div class="flex items-center gap-2">
+      <button id="soundBtn" type="button" class="h-9 w-9 rounded-full border border-sand bg-white text-sm shadow-sm"></button>
+      <div class="inline-flex items-center rounded-full border border-sand bg-white p-0.5 shadow-sm" role="group" aria-label="Language">
+        <button data-lang="kr" type="button" class="lang rounded-full px-3 py-1.5 text-xs font-semibold transition">KR</button>
+        <button data-lang="en" type="button" class="lang rounded-full px-3 py-1.5 text-xs font-semibold transition">EN</button>
+      </div>
+    </div>
+  </header>
 
-  <!-- Main Mobile Shell -->
-  <div class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 py-4">
-
-    <!-- Header -->
-    <header class="flex items-center justify-between pb-4 pt-1 border-b border-sand">
-      <button id="homeLogoBtn" type="button" class="text-left group focus:outline-none">
-        <div class="font-serif text-xl font-semibold tracking-tight text-charcoal leading-none">
-          Table Talk
+  <main class="flex flex-1 flex-col justify-center py-6">
+    <!-- SETUP -->
+    <section id="screenSetup" class="screen-enter flex flex-col gap-5">
+      <div class="text-center">
+        <h1 class="font-serif text-3xl font-semibold tracking-tight">Table Talk</h1>
+        <p data-t="desc" class="mt-2 whitespace-pre-line break-keep text-sm leading-relaxed text-muted"></p>
+      </div>
+      <div class="flex flex-col gap-5 rounded-3xl border border-sand bg-white p-5 shadow-soft">
+        <div class="flex items-center justify-between">
+          <span data-t="howMany" class="text-sm font-semibold"></span>
+          <div id="countBtns" class="flex gap-1.5"></div>
         </div>
-        <div id="headerSubtitle" class="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
-          테이블 토크
+        <div class="flex items-center justify-between">
+          <span data-t="howLong" class="text-sm font-semibold"></span>
+          <div id="roundBtns" class="flex gap-1.5"></div>
         </div>
-      </button>
-
-      <div class="flex items-center gap-2">
-        <!-- Language Toggle -->
-        <div class="inline-flex items-center rounded-full border border-sand bg-white p-0.5 shadow-sm" role="group" aria-label="Language toggle">
-          <button id="langKrBtn" type="button" class="rounded-full px-3 py-1 text-xs font-semibold transition">
-            KR
-          </button>
-          <button id="langEnBtn" type="button" class="rounded-full px-3 py-1 text-xs font-semibold transition">
-            EN
-          </button>
+        <div>
+          <div id="players" class="grid grid-cols-2 gap-3"></div>
+          <p data-t="photoNote" class="mt-2.5 break-keep text-xs leading-relaxed text-muted"></p>
+        </div>
+        <div>
+          <div class="mb-2 flex items-center justify-between text-xs text-muted">
+            <span data-t="filter" class="font-semibold"></span><span id="deckCount"></span>
+          </div>
+          <div id="cats" class="grid grid-cols-3 gap-2"></div>
+        </div>
+        <details class="rounded-xl border border-sand bg-ivory/60 px-3.5 py-3">
+          <summary id="customSummary" class="cursor-pointer text-xs font-semibold"></summary>
+          <form id="customForm" class="mt-3 flex gap-2">
+            <input id="customInput" type="text" maxlength="90" class="min-w-0 flex-1 rounded-xl border border-sand bg-white px-3 py-2.5 text-base placeholder:text-muted/60 focus:border-burgundy focus:outline-none" />
+            <button data-t="add" type="submit" class="shrink-0 rounded-xl bg-burgundy px-4 text-xs font-semibold text-ivory"></button>
+          </form>
+          <ul id="customList" class="mt-2 flex max-h-44 flex-col overflow-y-auto"></ul>
+        </details>
+        <details class="rounded-xl border border-sand bg-ivory/60 px-3.5 py-3">
+          <summary id="penSummary" class="cursor-pointer text-xs font-semibold"></summary>
+          <form id="penForm" class="mt-3 flex gap-2">
+            <input id="penInput" type="text" maxlength="40" class="min-w-0 flex-1 rounded-xl border border-sand bg-white px-3 py-2.5 text-base placeholder:text-muted/60 focus:border-burgundy focus:outline-none" />
+            <button data-t="add" type="submit" class="shrink-0 rounded-xl bg-burgundy px-4 text-xs font-semibold text-ivory"></button>
+          </form>
+          <ul id="penList" class="mt-2 flex max-h-56 flex-col overflow-y-auto"></ul>
+          <button id="penReset" data-t="penReset" type="button" class="mt-1 py-2 text-xs text-muted underline underline-offset-4"></button>
+        </details>
+        <div class="flex flex-col gap-2.5">
+          <button id="resumeBtn" type="button" class="w-full rounded-2xl bg-burgundy py-3.5 text-sm font-semibold text-ivory transition active:scale-[0.98]"></button>
+          <button id="startBtn" type="button" class="w-full rounded-2xl bg-charcoal py-3.5 text-sm font-semibold text-ivory transition active:scale-[0.98]"></button>
         </div>
       </div>
-    </header>
+      <p data-t="footnote" class="break-keep text-center text-xs text-muted"></p>
+    </section>
 
-    <!-- Main Content Area -->
-    <main class="flex flex-1 flex-col justify-center py-6">
+    <!-- RESULT -->
+    <section id="screenResult" hidden class="screen-enter flex flex-col gap-5">
+      <h2 id="resultTitle" class="whitespace-pre-line break-keep text-center text-2xl font-bold leading-snug"></h2>
+      <ol id="ranking" class="flex flex-col gap-2"></ol>
+      <button id="toCardBtn" type="button" class="w-full rounded-2xl bg-burgundy py-3.5 text-sm font-semibold text-ivory transition active:scale-[0.98]"></button>
+    </section>
 
-      <!-- =================================================================
-           SCREEN 1: SETUP
-      ================================================================== -->
-      <section id="screenSetup" class="screen-enter flex flex-col gap-6">
-        <div class="text-center">
-          <p class="font-serif italic text-burgundy text-sm tracking-wide">Vol. 01 · Brunch Edition</p>
-          <h1 class="mt-1.5 font-serif text-3xl font-semibold text-charcoal tracking-tight">
-            Table Talk
-          </h1>
-          <p id="setupDesc" class="mt-2 text-sm text-muted leading-relaxed break-keep">
-            게임에서 이긴 사람이 카드를 섞고, 진 사람이 답하는 대화 카드
-          </p>
-        </div>
+    <!-- FINAL -->
+    <section id="screenFinal" hidden class="screen-enter flex flex-col gap-5">
+      <h2 id="finalTitle" class="whitespace-pre-line break-keep text-center text-2xl font-bold leading-snug"></h2>
+      <div id="duel" class="duel py-6"></div>
+      <div id="penBox" class="flex flex-col gap-4 rounded-3xl border border-sand bg-white p-5 shadow-soft">
+        <div class="wheelBox"><canvas id="wheel" width="540" height="540"></canvas></div>
+        <p id="penText" aria-live="polite" class="flex min-h-[3.5rem] items-center justify-center break-keep text-center text-lg font-bold leading-snug"></p>
+        <button id="spinBtn" type="button" class="w-full rounded-2xl bg-burgundy py-3.5 text-sm font-semibold text-ivory transition active:scale-[0.98] disabled:opacity-40"></button>
+      </div>
+      <ol id="finalList" class="flex flex-col gap-2"></ol>
+      <button id="againBtn" data-t="again" type="button" class="w-full rounded-2xl bg-charcoal py-3.5 text-sm font-semibold text-ivory transition active:scale-[0.98]"></button>
+    </section>
 
-        <div class="rounded-3xl border border-sand bg-white p-5 shadow-soft flex flex-col gap-5">
-          <!-- Player Nicknames -->
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label id="labelPlayerA" for="inputPlayerA" class="block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted mb-1.5">
-                플레이어 A 닉네임
-              </label>
-              <input
-                id="inputPlayerA"
-                type="text"
-                maxlength="12"
-                placeholder="예: 세훈"
-                class="w-full rounded-xl border border-sand bg-ivory/60 px-3.5 py-2.5 text-sm font-medium text-charcoal placeholder:text-muted/60 focus:border-burgundy focus:bg-white focus:outline-none transition"
-              />
-            </div>
-            <div>
-              <label id="labelPlayerB" for="inputPlayerB" class="block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted mb-1.5">
-                플레이어 B 닉네임
-              </label>
-              <input
-                id="inputPlayerB"
-                type="text"
-                maxlength="12"
-                placeholder="예: 레이첼"
-                class="w-full rounded-xl border border-sand bg-ivory/60 px-3.5 py-2.5 text-sm font-medium text-charcoal placeholder:text-muted/60 focus:border-burgundy focus:bg-white focus:outline-none transition"
-              />
-            </div>
-          </div>
-
-          <!-- Category Selection -->
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span id="filterLabel" class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
-                포함할 카테고리
-              </span>
-              <span id="totalDeckCount" class="text-[11px] text-muted font-medium">
-                48 Cards
-              </span>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-cat="deep" class="cat-chip rounded-xl border px-2 py-2.5 text-xs font-semibold transition active:scale-95">
-                깊은 대화
-              </button>
-              <button type="button" data-cat="debate" class="cat-chip rounded-xl border px-2 py-2.5 text-xs font-semibold transition active:scale-95">
-                밸런스
-              </button>
-              <button type="button" data-cat="truth" class="cat-chip rounded-xl border px-2 py-2.5 text-xs font-semibold transition active:scale-95">
-                진실/TMI
-              </button>
-            </div>
-          </div>
-
-          <!-- Start Button -->
-          <button
-            id="startBtn"
-            type="button"
-            class="mt-1 w-full rounded-2xl bg-charcoal py-3.5 text-sm font-semibold text-ivory shadow-sm hover:bg-charcoal/90 active:scale-[0.98] transition"
-          >
-            시작하기
-          </button>
-        </div>
-
-        <p id="setupFootnote" class="text-center text-xs text-muted/80 leading-relaxed break-keep">
-          Safari 공유 메뉴 → 홈 화면에 추가하면 앱처럼 쓸 수 있어요.
-        </p>
-      </section>
-
-      <!-- =================================================================
-           SCREEN 2: MINI-GAME (High-Low Card Draw)
-      ================================================================== -->
-      <section id="screenMiniGame" class="hidden screen-enter flex flex-col gap-6">
-        <div class="text-center">
-          <span id="roundBadge" class="inline-block rounded-full border border-sand bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-burgundy">
-            Round 01
-          </span>
-          <h2 id="miniTitle" class="mt-3 font-serif text-2xl font-semibold text-charcoal">
-            자, 그럼 시작하겠습니다!
-          </h2>
-          <p id="miniDesc" class="mt-1.5 text-sm text-muted leading-relaxed break-keep">
-            각자 카드를 탭해 더 높은 숫자가 나온 사람이 승자예요.
-          </p>
-        </div>
-
-        <!-- Two High-Low Cards -->
-        <div class="grid grid-cols-2 gap-4 my-2">
-          <!-- Player A Card -->
-          <div class="flex flex-col items-center gap-2.5">
-            <span id="miniNameA" class="text-xs font-semibold text-charcoal tracking-wide truncate max-w-full">
-              세훈
+    <!-- CARD -->
+    <section id="screenCard" hidden class="screen-enter flex flex-col gap-4">
+      <div class="flex items-center justify-between text-xs text-muted">
+        <span id="roundText" class="font-semibold text-burgundy"></span><span id="leftText"></span>
+      </div>
+      <div class="flex min-h-[4rem] items-center justify-center gap-3">
+        <div id="turnFace"></div>
+        <h2 id="turnHeadline" class="whitespace-pre-line break-keep text-xl font-bold leading-snug"></h2>
+      </div>
+      <div id="cardStage" class="card-scene mx-auto h-[22rem] w-full max-w-[340px]">
+        <div id="cardInner" class="card-inner">
+          <button id="cardBackBtn" type="button" class="card-face card-back-pattern flex flex-col items-center justify-center gap-4 border border-sand/30 p-7 text-ivory shadow-card">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full border border-ivory/30 bg-white/5">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>
             </span>
-            <button id="miniCardBtnA" type="button" class="card-scene h-44 w-full focus:outline-none active:scale-[0.97] transition-transform">
-              <div id="miniCardInnerA" class="mini-card-inner">
-                <div class="mini-card-face card-back-pattern border border-sand/30 shadow-card flex flex-col items-center justify-center p-3 text-ivory">
-                  <span class="font-serif italic text-lg opacity-90">Tap</span>
-                  <span class="mt-1 text-[10px] uppercase tracking-[0.18em] opacity-70">Draw</span>
-                </div>
-                <div class="mini-card-face mini-card-front bg-white border border-sand shadow-card flex flex-col items-center justify-center p-3">
-                  <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Number</span>
-                  <span id="miniNumA" class="mt-1 font-serif text-5xl font-semibold text-charcoal">?</span>
-                  <span class="mt-2 h-1 w-8 rounded-full bg-burgundy/25"></span>
-                </div>
-              </div>
-            </button>
-          </div>
-
-          <!-- Player B Card -->
-          <div class="flex flex-col items-center gap-2.5">
-            <span id="miniNameB" class="text-xs font-semibold text-charcoal tracking-wide truncate max-w-full">
-              레이첼
-            </span>
-            <button id="miniCardBtnB" type="button" class="card-scene h-44 w-full focus:outline-none active:scale-[0.97] transition-transform">
-              <div id="miniCardInnerB" class="mini-card-inner">
-                <div class="mini-card-face card-back-pattern border border-sand/30 shadow-card flex flex-col items-center justify-center p-3 text-ivory">
-                  <span class="font-serif italic text-lg opacity-90">Tap</span>
-                  <span class="mt-1 text-[10px] uppercase tracking-[0.18em] opacity-70">Draw</span>
-                </div>
-                <div class="mini-card-face mini-card-front bg-white border border-sand shadow-card flex flex-col items-center justify-center p-3">
-                  <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Number</span>
-                  <span id="miniNumB" class="mt-1 font-serif text-5xl font-semibold text-charcoal">?</span>
-                  <span class="mt-2 h-1 w-8 rounded-full bg-burgundy/25"></span>
-                </div>
-              </div>
-            </button>
-          </div>
-        </div>
-
-        <!-- Result Banner -->
-        <div id="miniGameResult" class="hidden rounded-2xl border border-burgundy/20 bg-burgundy/[0.06] p-4 text-center">
-          <p id="miniGameResultText" class="text-sm font-semibold text-burgundy leading-relaxed break-keep"></p>
-          <button
-            id="goShuffleBtn"
-            type="button"
-            class="mt-3.5 w-full rounded-xl bg-burgundy py-3 text-sm font-semibold text-ivory shadow-sm hover:bg-burgundy/90 active:scale-[0.98] transition"
-          >
-            카드 섞으러 가기
+            <span data-t="backHint" class="whitespace-pre-line text-sm font-medium leading-relaxed"></span>
           </button>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           SCREEN 3: SHUFFLE & QUESTION CARD
-      ================================================================== -->
-      <section id="screenCard" class="hidden screen-enter flex flex-col gap-5">
-        <!-- Top Status Bar -->
-        <div class="flex items-center justify-between gap-2">
-          <div id="turnRoleText" class="inline-flex items-center rounded-full border border-sand bg-white px-3 py-1 text-[11px] font-semibold text-charcoal shadow-sm">
-            섞는 사람: - · 답할 사람: -
-          </div>
-          <div class="text-[11px] font-medium text-muted flex items-center gap-1.5">
-            <span id="counterLabel">남은 카드</span>
-            <span id="counterValue" class="font-semibold text-charcoal">48 / 48</span>
-          </div>
-        </div>
-
-        <!-- Turn Headline -->
-        <h2 id="turnHeadline" class="text-center font-serif text-2xl font-semibold text-charcoal leading-snug break-keep min-h-[3.8rem] flex items-center justify-center">
-          카드를 섞어주세요!
-        </h2>
-
-        <!-- 3D Question Card Stage -->
-        <div id="cardStage" class="card-scene mx-auto h-[23rem] w-full max-w-[340px]">
-          <div id="cardInner" class="card-inner">
-            <!-- CARD BACK (Tap or Shake to Shuffle) -->
-            <button
-              id="cardBackBtn"
-              type="button"
-              class="card-face card-back-pattern border border-sand/30 shadow-card flex flex-col items-center justify-between p-7 text-ivory focus:outline-none active:scale-[0.98] transition-transform"
-            >
-              <div class="w-full flex items-center justify-between text-[10px] uppercase tracking-[0.2em] opacity-75">
-                <span>Table Talk</span>
-                <span id="shakeStatusBadge" class="rounded-full border border-ivory/30 px-2 py-0.5 text-[9px] font-semibold">READY</span>
-              </div>
-
-              <div class="flex flex-col items-center text-center">
-                <div class="h-14 w-14 rounded-full border border-ivory/30 flex items-center justify-center mb-4 bg-white/5">
-                  <svg class="w-6 h-6 text-ivory/90" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
-                  </svg>
-                </div>
-                <p id="cardBackHint" class="text-sm font-medium leading-relaxed text-ivory/95 break-keep">
-                  핸드폰을 흔들거나<br />카드를 탭해서 섞어주세요
-                </p>
-              </div>
-
-              <div class="font-serif italic text-xs tracking-wide opacity-70">
-                Brunch Conversation Deck
-              </div>
-            </button>
-
-            <!-- CARD FRONT (Question Revealed) -->
-            <div class="card-face card-face-front bg-white border border-sand shadow-card flex flex-col justify-between p-6">
-              <!-- Category Tag & Card Number -->
-              <div class="flex items-center justify-between border-b border-sand pb-3">
-                <span id="qCategory" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-burgundy">
-                  Deep Talk
-                </span>
-                <span id="qIndex" class="font-serif text-xs text-muted italic">
-                  No. 01
-                </span>
-              </div>
-
-              <!-- Question Body -->
-              <div class="flex-1 flex flex-col items-center justify-center text-center py-3">
-                <p id="qMainText" class="text-[1.2rem] font-medium text-charcoal leading-relaxed break-keep">
-                  질문이 여기에 표시됩니다.
-                </p>
-                <p id="qSubText" class="mt-3 text-xs text-muted italic leading-relaxed break-keep">
-                  Sub-note
-                </p>
-                <button
-                  id="peekLangBtn"
-                  type="button"
-                  class="mt-4 rounded-full border border-sand bg-ivory/70 px-3.5 py-1 text-[11px] font-medium text-muted hover:border-charcoal/30 hover:text-charcoal active:scale-95 transition"
-                >
-                  영문 보기
-                </button>
-                <p id="qPeekText" class="hidden mt-2.5 text-xs text-charcoal/80 leading-relaxed break-keep px-2"></p>
-              </div>
-
-              <!-- Answer Owner Footer -->
-              <div class="border-t border-sand pt-3 flex items-center justify-between text-[11px] text-muted">
-                <span id="qDrawnBy" class="truncate max-w-[48%]">뽑은 사람: -</span>
-                <span id="qAnswerBy" class="font-semibold text-burgundy truncate max-w-[48%]">답변: -</span>
-              </div>
+          <div class="card-face card-face-front flex flex-col justify-between border border-sand bg-white p-6 shadow-card">
+            <span id="qCat" class="self-start rounded-full bg-burgundy/10 px-3 py-1 text-xs font-bold text-burgundy"></span>
+            <div class="flex flex-1 flex-col items-center justify-center py-3 text-center">
+              <p id="qMain" class="break-keep text-xl font-semibold leading-relaxed"></p>
+              <p id="qSub" class="mt-3 break-keep text-xs leading-relaxed text-muted"></p>
+              <button id="peekBtn" type="button" class="mt-4 rounded-full border border-sand bg-ivory/70 px-3.5 py-1.5 text-[11px] font-medium text-muted"></button>
+              <p id="qPeek" class="mt-2.5 break-keep px-2 text-xs leading-relaxed text-charcoal/80"></p>
             </div>
+            <div id="qWho" class="truncate border-t border-sand pt-3 text-center text-xs font-semibold text-burgundy"></div>
           </div>
         </div>
+      </div>
+      <div id="shuffleControls" class="flex flex-col gap-2.5">
+        <button id="drawBtn" data-t="draw" type="button" class="w-full rounded-2xl bg-charcoal py-3.5 text-sm font-semibold text-ivory transition active:scale-[0.98]"></button>
+        <button id="shakeBtn" data-t="shakeOn" type="button" class="w-full rounded-2xl border border-sand bg-white py-2.5 text-xs font-semibold text-muted"></button>
+      </div>
+      <div id="answerControls" class="flex flex-col gap-2.5">
+        <button id="nextBtn" data-t="next" type="button" class="w-full rounded-2xl bg-burgundy py-3.5 text-sm font-semibold text-ivory transition active:scale-[0.98]"></button>
+        <button id="passBtn" type="button" class="w-full rounded-2xl border border-sand bg-white py-2.5 text-xs font-semibold transition disabled:opacity-40"></button>
+      </div>
+    </section>
+  </main>
+  <footer id="footer" class="pb-1 pt-3 text-center text-xs text-muted">
+    <button id="toSetupBtn" data-t="toSetup" type="button" class="px-3 py-2 underline underline-offset-4"></button>
+  </footer>
+</div>
 
-        <!-- Shuffle Controls (Before Reveal) -->
-        <div id="shuffleControls" class="flex flex-col gap-2.5 pt-1">
-          <button
-            id="tapShuffleBtn"
-            type="button"
-            class="w-full rounded-2xl bg-charcoal py-3.5 text-sm font-semibold text-ivory shadow-sm hover:bg-charcoal/90 active:scale-[0.98] transition"
-          >
-            탭해서 카드 섞고 뽑기
-          </button>
-          <button
-            id="enableShakeBtn"
-            type="button"
-            class="w-full rounded-2xl border border-sand bg-white py-2.5 text-xs font-semibold text-muted hover:text-charcoal hover:border-charcoal/25 active:scale-[0.98] transition"
-          >
-            iOS 흔들기(Shake) 감지 켜기
-          </button>
-        </div>
+<!-- GAME -->
+<div id="game" hidden>
+  <div id="sideFar" class="side far"></div>
+  <div id="strip"><span class="t"></span><button id="quitBtn" data-t="quit" type="button" class="rounded-full border border-ivory/40 px-4 py-1.5 text-xs font-semibold"></button><span class="t"></span><div id="timeBar"></div></div>
+  <div id="sideNear" class="side"></div>
+  <div id="count"></div>
+</div>
 
-        <!-- Answer Controls (After Reveal) -->
-        <div id="answerControls" class="hidden flex flex-col gap-2.5 pt-1">
-          <button
-            id="nextRoundBtn"
-            type="button"
-            class="w-full rounded-2xl bg-burgundy py-3.5 text-sm font-semibold text-ivory shadow-sm hover:bg-burgundy/90 active:scale-[0.98] transition"
-          >
-            답변 완료 · 다음 게임
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="pt-3 pb-1 text-center text-[11px] text-muted/70">
-      <button id="backToSetupBtn" type="button" class="underline underline-offset-4 hover:text-charcoal transition">
-        설정으로 돌아가기
-      </button>
-    </footer>
+<!-- AVATAR -->
+<dialog id="avatarDlg" aria-labelledby="avatarTitle">
+  <div class="flex max-h-[84dvh] flex-col p-4">
+    <div class="flex items-center justify-between px-1 pb-3"><h2 id="avatarTitle" class="truncate text-base font-bold"></h2><button id="avatarClose" type="button" aria-label="Close" class="-m-2 p-2 text-lg leading-none text-muted">✕</button></div>
+    <div id="avatarGrid" class="grid grid-cols-3 gap-1 overflow-y-auto"></div>
   </div>
+</dialog>
 
-  <!-- Toast Notification -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="pointer-events-none fixed bottom-7 left-1/2 z-50 -translate-x-1/2 translate-y-3 opacity-0 rounded-full bg-charcoal px-4 py-2.5 text-xs font-medium text-ivory shadow-lg whitespace-nowrap max-w-[90vw] truncate"
-  ></div>
+<!-- 19+ -->
+<dialog id="adultDlg" aria-labelledby="adultTitle">
+  <div class="p-6 text-center">
+    <h2 id="adultTitle" data-t="adultTitle" class="text-lg font-bold"></h2>
+    <p data-t="adultBody" class="mt-2 whitespace-pre-line break-keep text-sm leading-relaxed text-muted"></p>
+    <div class="mt-5 grid grid-cols-2 gap-2">
+      <button id="adultNo" data-t="adultNo" type="button" class="rounded-xl border border-sand py-3 text-sm font-semibold"></button>
+      <button id="adultYes" data-t="adultYes" type="button" class="rounded-xl bg-burgundy py-3 text-sm font-semibold text-ivory"></button>
+    </div>
+  </div>
+</dialog>
 
-  <script>
-    // =========================================================================
-    // 1. Question Bank (48 Total: 16 Deep, 16 Debate, 16 Truth)
-    // =========================================================================
-    const QUESTIONS = [
-      // --- DEEP TALK (16) ---
-      {
-        id: 1, cat: 'deep',
-        kr: '요즘 당신의 에너지를 가장 많이 채워주는 소소한 순간은 언제인가요?',
-        en: 'What small moment gives you the most energy lately?',
-        subKr: '거창하지 않은 일상의 기쁨에 대해 이야기해 보세요.',
-        subEn: 'Think of simple, everyday joys.'
-      },
-      {
-        id: 2, cat: 'deep',
-        kr: '누군가와 급속도로 가까워졌다고 느끼는 결정적인 포인트는 무엇인가요?',
-        en: 'What is the moment you feel yourself suddenly getting closer to someone?',
-        subKr: '대화, 침묵, 유머 코드, 혹은 태도 중에서요.',
-        subEn: 'Conversation, silence, humor, or a subtle gesture.'
-      },
-      {
-        id: 3, cat: 'deep',
-        kr: '지금의 나를 만든 가장 큰 터닝포인트 하나를 꼽는다면요?',
-        en: 'What single turning point shaped who you are today the most?',
-        subKr: '그때의 선택을 지금 다시 돌아보면 어떤 기분인가요?',
-        subEn: 'How do you feel looking back at that choice now?'
-      },
-      {
-        id: 4, cat: 'deep',
-        kr: '완벽하게 자유로운 일요일 하루가 주어진다면, 아침부터 밤까지 어떻게 보내고 싶나요?',
-        en: 'If you had a completely free Sunday, how would you spend it from morning to night?',
-        subKr: '지금 이 브런치 다음 일정으로 이어진다고 상상해 봐도 좋아요.',
-        subEn: 'Feel free to imagine it starting right after this brunch.'
-      },
-      {
-        id: 5, cat: 'deep',
-        kr: '처음 봤을 때의 인상과 지금 조금 다르게 느껴지는 상대의 점이 있나요?',
-        en: 'Is there anything about the other person that feels different from your first impression?',
-        subKr: '좋은 의미의 반전 매력을 하나 꼽아주세요.',
-        subEn: 'Share a pleasant surprise or unexpected charm.'
-      },
-      {
-        id: 6, cat: 'deep',
-        kr: '사랑이나 인간관계에서 절대 양보하고 싶지 않은 나만의 기준 하나는?',
-        en: 'What is one personal standard you never want to compromise in relationships?',
-        subKr: '이유도 함께 들려주세요.',
-        subEn: 'Share a quick story or reason behind it.'
-      },
-      {
-        id: 7, cat: 'deep',
-        kr: '지치고 힘든 날, 스스로를 위로하는 당신만의 의식(루틴)이 있나요?',
-        en: 'On an exhausting day, what is your personal ritual to comfort yourself?',
-        subKr: '음식, 음악, 산책, 혹은 누군가와의 대화.',
-        subEn: 'Food, music, a walk, or a call with someone.'
-      },
-      {
-        id: 8, cat: 'deep',
-        kr: '5년 뒤의 나에게 딱 한 문장만 보낼 수 있다면 무슨 말을 적고 싶나요?',
-        en: 'If you could send just one sentence to yourself five years from now, what would it say?',
-        subKr: '응원이어도 좋고, 질문이어도 좋아요.',
-        subEn: 'It can be encouragement or a question.'
-      },
-      {
-        id: 9, cat: 'deep',
-        kr: '내가 누군가에게 가장 자주 받는 칭찬과, 사실 가장 듣고 싶은 칭찬은 무엇인가요?',
-        en: 'What compliment do you hear most often, and which one do you actually wish to hear?',
-        subKr: '두 가지가 같아도, 달라도 재미있어요.',
-        subEn: 'It is interesting whether they match or differ.'
-      },
-      {
-        id: 10, cat: 'deep',
-        kr: '인생에서 돈이나 시간을 아끼지 않고 투자하고 싶은 영역은 무엇인가요?',
-        en: 'What area of life are you always willing to invest time or money in without hesitation?',
-        subKr: '경험, 배움, 공간, 건강, 혹은 취향.',
-        subEn: 'Experiences, learning, space, health, or taste.'
-      },
-      {
-        id: 11, cat: 'deep',
-        kr: '함께 여행을 갔을 때, “이 사람이랑 진짜 잘 맞는다”고 느끼는 순간은?',
-        en: 'While traveling together, what makes you think, “We really click”?',
-        subKr: '계획파 vs 즉흥파 외에도 사소한 포인트가 있을 거예요.',
-        subEn: 'Even beyond planner vs. spontaneous vibes.'
-      },
-      {
-        id: 12, cat: 'deep',
-        kr: '올해가 끝나기 전에 꼭 내려놓고 싶은 마음의 짐이나 습관이 있나요?',
-        en: 'Is there a habit or mental weight you want to let go of before the year ends?',
-        subKr: '가볍게 털어놓아도 좋아요.',
-        subEn: 'Keep it as light or deep as you wish.'
-      },
-      {
-        id: 13, cat: 'deep',
-        kr: '어릴 때의 나에게 “너 지금 꽤 잘 살고 있어”라고 말해줄 수 있는 부분은?',
-        en: 'What is one thing you could tell your younger self that proves you are doing well?',
-        subKr: '스스로에게 조금 관대해지는 질문입니다.',
-        subEn: 'A gentle moment to give yourself credit.'
-      },
-      {
-        id: 14, cat: 'deep',
-        kr: '대화할 때 상대의 어떤 태도나 눈빛에서 가장 큰 매력을 느끼나요?',
-        en: 'What attitude or expression draws you in the most during a conversation?',
-        subKr: '지금 이 테이블 위에서도 느낄 수 있는 걸까요?',
-        subEn: 'Maybe something you notice right here at the table.'
-      },
-      {
-        id: 15, cat: 'deep',
-        kr: '세상에서 가장 편안하게 침묵을 나눌 수 있는 사람의 특징은 무엇인가요?',
-        en: 'What makes someone easy to share a comfortable silence with?',
-        subKr: '말이 없어도 어색하지 않은 순간.',
-        subEn: 'Moments when words aren’t even needed.'
-      },
-      {
-        id: 16, cat: 'deep',
-        kr: '앞으로의 삶에서 “이것만큼은 꼭 한 번 경험해보고 싶다”는 버킷리스트 1순위는?',
-        en: 'What is the number one experience on your bucket list right now?',
-        subKr: '현실적인 것도, 조금 엉뚱한 것도 좋아요.',
-        subEn: 'Realistic or wildly ambitious—both count.'
-      },
+<div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-7 left-1/2 z-50 max-w-[90vw] -translate-x-1/2 truncate rounded-full bg-charcoal px-4 py-2.5 text-xs font-medium text-ivory opacity-0 shadow-lg transition-opacity"></div>
 
-      // --- BALANCE / COUPLE DEBATE (16) ---
-      {
-        id: 17, cat: 'debate',
-        kr: '연인이 이성 친구와 단둘이 저녁 먹고 술 한잔하는 것, 어디까지 OK?',
-        en: 'Your partner having dinner and drinks one-on-one with a friend of the opposite sex: OK or not?',
-        subKr: '사전 연락이 있으면 괜찮을까요, 아니면 아예 안 될까요?',
-        subEn: 'Does a heads-up make it fine, or is it a firm no?'
-      },
-      {
-        id: 18, cat: 'debate',
-        kr: '다시 태어난다면: 나를 엄청 사랑해주는 사람 vs 내가 미치도록 사랑하는 사람',
-        en: 'If you had to choose: someone who loves you more vs. someone you love more?',
-        subKr: '솔직하게 한쪽만 골라주세요!',
-        subEn: 'No fence-sitting allowed!'
-      },
-      {
-        id: 19, cat: 'debate',
-        kr: '전 애인의 흔적(선물·사진)을 정리하지 않은 상대, 괜찮다 vs 찝찝하다',
-        en: 'Keeping gifts or old photos from an ex: totally fine vs. slightly bothered?',
-        subKr: '추억일 뿐일까요, 아니면 배려 부족일까요?',
-        subEn: 'Harmless memories or lack of consideration?'
-      },
-      {
-        id: 20, cat: 'debate',
-        kr: '싸웠을 때: 그 자리에서 바로 풀어야 직성이 풀린다 vs 하루쯤 식히고 얘기한다',
-        en: 'During an argument: resolve it immediately vs. cool off and talk tomorrow?',
-        subKr: '본인의 평소 스타일을 고르고 이유를 말해주세요.',
-        subEn: 'Pick your natural style and defend it.'
-      },
-      {
-        id: 21, cat: 'debate',
-        kr: '여행 스타일: 분 단위로 꽉 찬 알찬 일정 vs 숙소에서 딩굴거리는 느긋한 휴식',
-        en: 'Travel style: packed itinerary seeing everything vs. slow, lazy hotel relaxation?',
-        subKr: '둘의 비율이 몇 대 몇이면 가장 좋을까요?',
-        subEn: 'What ratio works best for you?'
-      },
-      {
-        id: 22, cat: 'debate',
-        kr: '연인 사이의 연락 빈도: 하루에 1~2번 굵직하게 vs 수시로 시시콜콜하게',
-        en: 'Texting frequency: 1–2 meaningful updates a day vs. constant little check-ins?',
-        subKr: '연락 스타일이 안 맞으면 얼마나 힘든지 이야기해 봐요.',
-        subEn: 'How important is matching texting energy?'
-      },
-      {
-        id: 23, cat: 'debate',
-        kr: '소개팅이나 데이트에서 더 치명적인 실수: 과하게 늦은 지각 vs 핸드폰만 보기',
-        en: 'Worse date offense: showing up very late vs. constantly checking the phone?',
-        subKr: '둘 중 하나만 용서할 수 있다면?',
-        subEn: 'If you could only forgive one, which is it?'
-      },
-      {
-        id: 24, cat: 'debate',
-        kr: '새우 껍질 까주기·깻잎 떼어주기: 다정한 배려다 vs 굳이 안 해도 된다(과하다)',
-        en: 'Peeling shrimp or helping separate food: sweet gesture vs. unnecessary?',
-        subKr: '남이 나한테 해주는 것과 내가 해주는 것 중 어느 쪽이 좋나요?',
-        subEn: 'Do you prefer giving or receiving that care?'
-      },
-      {
-        id: 25, cat: 'debate',
-        kr: '연인에게 내 핸드폰 비밀번호 공유: 떳떳하면 가능하다 vs 프라이버시는 지킨다',
-        en: 'Sharing phone passcodes in a relationship: fine if nothing to hide vs. keep privacy?',
-        subKr: '신뢰의 문제일까요, 영역의 문제일까요?',
-        subEn: 'Is it about trust or personal boundaries?'
-      },
-      {
-        id: 26, cat: 'debate',
-        kr: '10년 뒤 살고 싶은 집: 도심 한복판 시티뷰 오피스텔 vs 한적한 교외 정원 주택',
-        en: 'Dream home in 10 years: sleek city-view penthouse vs. quiet suburban house with a garden?',
-        subKr: '현실적인 관리 문제는 잠깐 잊고 선택해요.',
-        subEn: 'Ignore maintenance chores for a second!'
-      },
-      {
-        id: 27, cat: 'debate',
-        kr: '기념일 선물: 실용적으로 필요한 거 물어보고 사주기 vs 서프라이즈로 감동 주기',
-        en: 'Anniversary gift: ask what they actually need vs. surprise them completely?',
-        subKr: '실패 없는 실용파인가요, 로맨틱 서프라이즈파인가요?',
-        subEn: 'Safe & practical or romantic surprise?'
-      },
-      {
-        id: 28, cat: 'debate',
-        kr: '상대의 친구들과 함께 노는 자리: 자주 어울리면 좋다 vs 각자의 영역을 둔다',
-        en: 'Hanging out with each other’s friend groups: love mixing vs. keep separate?',
-        subKr: '이상적인 거리감은 어느 정도인가요?',
-        subEn: 'What is the ideal balance for you?'
-      },
-      {
-        id: 29, cat: 'debate',
-        kr: '평생 하나만 선택해야 한다면: 맛없는 음식과 최고의 대화 vs 최고의 음식과 침묵',
-        en: 'Pick one forever: mediocre food with amazing conversation vs. incredible food in silence?',
-        subKr: '오늘 브런치 메뉴를 보면서 진지하게 고민해 보세요.',
-        subEn: 'Think carefully while looking at our brunch!'
-      },
-      {
-        id: 30, cat: 'debate',
-        kr: '연애할 때 더 중요한 것: 유머 코드가 딱 맞음 vs 가치관과 생활 패턴이 비슷함',
-        en: 'More important in a partner: matching sense of humor vs. matching lifestyle & values?',
-        subKr: '장기적으로 봤을 때 어느 쪽이 더 클까요?',
-        subEn: 'Which one wins in the long run?'
-      },
-      {
-        id: 31, cat: 'debate',
-        kr: '둘 중 더 끌리는 데이트: 비 오는 날 실내 재즈바 vs 맑은 날 한강·공원 피크닉',
-        en: 'Pick a date: cozy indoor jazz bar on a rainy day vs. sunny park picnic?',
-        subKr: '다음 데이트 코스로 참고할지도 몰라요.',
-        subEn: 'Could be a hint for our next date.'
-      },
-      {
-        id: 32, cat: 'debate',
-        kr: '솔직한 피드백: “오늘 옷 별로야” 바로 말해주는 게 좋다 vs 그냥 예쁘다고 해준다',
-        en: 'Honest feedback: tell me if an outfit looks off vs. just hype me up?',
-        subKr: '솔직함과 다정함 사이의 미묘한 선!',
-        subEn: 'The fine line between honesty and kindness.'
-      },
+<script>
+const BANK = [{"id":"love-0","cat":"love","kr":"읽씹 vs 안읽씹, 더 열받는 쪽은?","en":"Left on read vs. left unopened: which stings more?"},
+{"id":"love-1","cat":"love","kr":"썸 탈 때 답장 텀, 몇 분부터 “관심 없네” 확정이야?","en":"While flirting, how slow does a reply have to be before it means “not interested”?"},
+{"id":"love-2","cat":"love","kr":"내가 생각하는 플러팅 최고 기술 하나를 지금 시연해줘.","en":"Demonstrate your best flirting move right now."},
+{"id":"love-3","cat":"love","kr":"첫 데이트에서 바로 정떨어지는 행동 한 가지는?","en":"What is one instant ick on a first date?"},
+{"id":"love-4","cat":"love","kr":"전 애인이 새벽 2시에 “자니?”를 보냈다. 내 답장은?","en":"Your ex texts “you up?” at 2 a.m. What do you reply?"},
+{"id":"love-5","cat":"love","kr":"좋아하는 사람 인스타, 어디까지 거슬러 내려가 봤어?","en":"How far back have you scrolled on a crush’s Instagram?"},
+{"id":"love-6","cat":"love","kr":"얼굴은 완벽한데 카톡 말투가 최악. 만난다 vs 만다?","en":"Perfect face, terrible texting style. Date them or not?"},
+{"id":"love-7","cat":"love","kr":"나를 한 방에 꼬시는 치트키 한 가지는?","en":"What is the one cheat code to winning you over?"},
+{"id":"love-8","cat":"love","kr":"지금까지 들어본 최악의 작업 멘트는?","en":"What is the worst pickup line you have ever heard?"},
+{"id":"love-9","cat":"love","kr":"연애할 때 나는 강아지상? 고양이상? 아니면 곰? 이유는?","en":"In a relationship, are you a dog, a cat, or a bear? Why?"},
+{"id":"love-10","cat":"love","kr":"소개팅 나갔는데 상대가 프사랑 딴판이다. 몇 분 버틸 수 있어?","en":"Your blind date looks nothing like their photo. How many minutes do you last?"},
+{"id":"love-11","cat":"love","kr":"연인의 이성 친구, 어디까지 봐줄 수 있어? 선을 딱 정해줘.","en":"Your partner’s close friend of the opposite sex: where exactly is the line?"},
+{"id":"love-12","cat":"love","kr":"내 연애 흑역사에 유튜브 썸네일 제목을 붙인다면?","en":"Give your worst dating story a YouTube thumbnail title."},
+{"id":"love-13","cat":"love","kr":"질투 날 때 나는 티 낸다 vs 쿨한 척한다? 최근 사례까지!","en":"When jealous, do you show it or play it cool? Give a recent example."},
+{"id":"love-14","cat":"love","kr":"고백은 하는 편 vs 받는 편? 지금까지 성공률은?","en":"Do you confess first or wait? What is your success rate?"},
+{"id":"love-15","cat":"love","kr":"친구의 전 애인, 절대 안 돼 vs 시간이 지나면 가능?","en":"A friend’s ex: never ever, or okay after some time?"},
+{"id":"tmi-0","cat":"tmi","kr":"최근 1년 안에 한 가장 어이없는 소비는?","en":"What is your most ridiculous purchase of the past year?"},
+{"id":"tmi-1","cat":"tmi","kr":"지금 휴대폰 사진첩에서 가장 최근 사진을 공개해줘!","en":"Show everyone the most recent photo on your phone!"},
+{"id":"tmi-2","cat":"tmi","kr":"마지막으로 검색한 단어는? 지금 바로 확인!","en":"What was your last search? Check right now!"},
+{"id":"tmi-3","cat":"tmi","kr":"술 마시고 한 실수 중 아직도 이불킥 하는 것은?","en":"Which drunk mistake still makes you cringe in bed?"},
+{"id":"tmi-4","cat":"tmi","kr":"유튜브 알고리즘 첫 화면을 공개하고 해명해줘.","en":"Show your YouTube home feed and explain yourself."},
+{"id":"tmi-5","cat":"tmi","kr":"단톡방에 잘못 보낸 메시지 중 최악은?","en":"What is the worst message you sent to the wrong chat?"},
+{"id":"tmi-6","cat":"tmi","kr":"최근에 한 가장 사소하고 쓸데없는 거짓말은?","en":"What is the smallest, most pointless lie you told lately?"},
+{"id":"tmi-7","cat":"tmi","kr":"아무한테도 말 안 한 길티 플레저 하나만!","en":"Reveal one guilty pleasure you have never told anyone."},
+{"id":"tmi-8","cat":"tmi","kr":"샤워하면서 부르는 최애곡, 한 소절만 라이브로!","en":"Sing one line of your go-to shower song, live!"},
+{"id":"tmi-9","cat":"tmi","kr":"혼자 있을 때만 하는 이상한 버릇은?","en":"What weird habit do you have only when alone?"},
+{"id":"tmi-10","cat":"tmi","kr":"지금 통장 잔고를 보면 드는 감정을 표정으로 보여줘.","en":"Show us your face when you check your bank balance."},
+{"id":"tmi-11","cat":"tmi","kr":"약속 취소됐을 때 속으로 만세 부른 적 있다? 언제였어?","en":"Have you ever secretly celebrated cancelled plans? When?"},
+{"id":"tmi-12","cat":"tmi","kr":"학창 시절 별명과 그 별명의 슬픈 유래는?","en":"What was your school nickname and its tragic origin?"},
+{"id":"tmi-13","cat":"tmi","kr":"최근 한 달 동안 배달앱에 얼마 썼을까? 확인 고고!","en":"How much did you spend on food delivery last month? Let’s check!"},
+{"id":"tmi-14","cat":"tmi","kr":"아는 척했지만 사실 아직도 모르는 것 하나는?","en":"What have you pretended to know but still don’t understand?"},
+{"id":"tmi-15","cat":"tmi","kr":"살면서 가장 소름 돋게 민망했던 순간, 30초 요약!","en":"Your most embarrassing moment ever, in 30 seconds!"},
+{"id":"vote-0","cat":"vote","kr":"여기서 연애하면 제일 피곤할 것 같은 사람은?","en":"Who here would be the most exhausting to date?"},
+{"id":"vote-1","cat":"vote","kr":"여기서 좀비 사태가 나면 제일 먼저 물릴 것 같은 사람은?","en":"Who here gets bitten first in a zombie outbreak?"},
+{"id":"vote-2","cat":"vote","kr":"여기서 갑자기 연예인이 될 것 같은 사람은?","en":"Who here is most likely to suddenly become famous?"},
+{"id":"vote-3","cat":"vote","kr":"여기서 숨겨둔 비밀이 제일 많을 것 같은 사람은?","en":"Who here is hiding the most secrets?"},
+{"id":"vote-4","cat":"vote","kr":"여기서 돈을 빌려줘도 안 갚을 것 같은 사람은?","en":"Who here would never pay you back?"},
+{"id":"vote-5","cat":"vote","kr":"여기서 술 취하면 제일 귀찮아지는 사람은?","en":"Who here is the most annoying when drunk?"},
+{"id":"vote-6","cat":"vote","kr":"여기서 전 애인한테 제일 먼저 연락할 것 같은 사람은?","en":"Who here is most likely to text their ex?"},
+{"id":"vote-7","cat":"vote","kr":"무인도에 한 명만 데려간다면 누구? 안 데려갈 사람은?","en":"Who here would you take to a desert island, and who gets left behind?"},
+{"id":"vote-8","cat":"vote","kr":"여기서 첫인상과 지금이 제일 다른 사람은?","en":"Who here is most different from your first impression?"},
+{"id":"vote-9","cat":"vote","kr":"여기서 사기를 제일 잘 당할 것 같은 사람은?","en":"Who here is easiest to scam?"},
+{"id":"vote-10","cat":"vote","kr":"여기서 카톡 답장이 제일 느린 사람은? 증거 제출!","en":"Who here is the slowest to reply? Show evidence!"},
+{"id":"vote-11","cat":"vote","kr":"여기서 하루만 몸을 바꾼다면 누구랑 바꿀래?","en":"Who here would you swap bodies with for a day?"},
+{"id":"vote-12","cat":"vote","kr":"여기서 결혼식 축가를 절대 맡기면 안 되는 사람은?","en":"Who here should never be allowed to sing at your wedding?"},
+{"id":"vote-13","cat":"vote","kr":"여기서 연애 프로그램에 나가면 대박 날 것 같은 사람은?","en":"Who here would be a hit on a dating show?"},
+{"id":"vote-14","cat":"vote","kr":"여기서 제일 먼저 로또에 당첨되고 잠수 탈 사람은?","en":"Who here would win the lottery and vanish?"},
+{"id":"vote-15","cat":"vote","kr":"여기서 오늘 옷을 제일 잘 입은 사람은? 이유까지!","en":"Who here is best dressed today, and why?"},
+{"id":"balance-0","cat":"balance","kr":"평생 라면 금지 vs 평생 치킨 금지?","en":"Never eat ramen again vs. never eat fried chicken again?"},
+{"id":"balance-1","cat":"balance","kr":"검색 기록 전체 공개 vs 카톡 전체 공개?","en":"Make your search history public vs. all your chats public?"},
+{"id":"balance-2","cat":"balance","kr":"월급 300 백수 vs 월급 1,000 주 6일 야근?","en":"₩3M a month doing nothing vs. ₩10M with overtime six days a week?"},
+{"id":"balance-3","cat":"balance","kr":"방귀 소리가 나팔 소리 vs 웃음소리가 돼지 소리?","en":"Farts that sound like trumpets vs. laughing like a pig?"},
+{"id":"balance-4","cat":"balance","kr":"여름에 패딩 입기 vs 겨울에 반팔 입기?","en":"Puffer jacket in summer vs. T-shirt in winter?"},
+{"id":"balance-5","cat":"balance","kr":"모든 말이 랩으로 나오기 vs 모든 걸음이 춤이 되기?","en":"Everything you say comes out as rap vs. every step becomes a dance?"},
+{"id":"balance-6","cat":"balance","kr":"깻잎 논쟁: 내 애인이 친구 깻잎 떼어주기, 가능 vs 불가능?","en":"Your partner helps your friend peel apart a perilla leaf: fine vs. not fine?"},
+{"id":"balance-7","cat":"balance","kr":"부먹 vs 찍먹, 상대를 10초 안에 설득해봐.","en":"Pour the sauce vs. dip: convince everyone in 10 seconds."},
+{"id":"balance-8","cat":"balance","kr":"친구 결혼식 축사 vs 친구 결혼식에서 댄스 공연?","en":"Give a speech vs. perform a dance at a friend’s wedding?"},
+{"id":"balance-9","cat":"balance","kr":"1년 동안 폰 배터리 항상 5% vs 1년 동안 와이파이 없음?","en":"Phone always at 5% for a year vs. no Wi-Fi for a year?"},
+{"id":"balance-10","cat":"balance","kr":"내 속마음이 자막으로 뜨기 vs 남의 속마음이 다 들리기?","en":"Your thoughts appear as subtitles vs. hearing everyone’s thoughts?"},
+{"id":"balance-11","cat":"balance","kr":"민트초코 치약맛 밥 vs 김치맛 아이스크림?","en":"Mint-choco rice vs. kimchi ice cream?"},
+{"id":"balance-12","cat":"balance","kr":"전 애인이 직장 상사로 vs 직장 상사가 옆집으로?","en":"Your ex becomes your boss vs. your boss moves in next door?"},
+{"id":"balance-13","cat":"balance","kr":"10년 전으로 돌아가기 vs 지금 바로 10억 받기?","en":"Go back ten years vs. get ₩1 billion right now?"},
+{"id":"balance-14","cat":"balance","kr":"여행 가서 새벽 6시 기상파 친구 vs 오후 2시 기상파 친구?","en":"Travel with a 6 a.m. riser vs. a 2 p.m. riser?"},
+{"id":"balance-15","cat":"balance","kr":"평생 이모티콘만 쓰기 vs 평생 음성 메시지만 쓰기?","en":"Text only in emojis forever vs. only voice messages forever?"},
+{"id":"adult-0","cat":"adult","kr":"낮져밤이 vs 낮이밤져, 솔직히 나는 어느 쪽?","en":"Who is in charge by day, and who by night? Which type are you?"},
+{"id":"adult-1","cat":"adult","kr":"“라면 먹고 갈래?”의 최신 버전 멘트를 만들어줘.","en":"Invent a modern version of “Netflix and chill?”"},
+{"id":"adult-2","cat":"adult","kr":"키스하다가 눈 떠본 적 있다? 그때 뭐가 보였어?","en":"Ever opened your eyes mid-kiss? What did you see?"},
+{"id":"adult-3","cat":"adult","kr":"지금까지 가장 짜릿했던 키스 장소는?","en":"Where was your most thrilling kiss?"},
+{"id":"adult-4","cat":"adult","kr":"불 켜고 vs 불 끄고, 이유까지 말해줘.","en":"Lights on vs. lights off? Give your reason."},
+{"id":"adult-5","cat":"adult","kr":"침대에서 양말 신고 있는 사람, 용서 가능 vs 불가능?","en":"Socks on in bed: forgivable or not?"},
+{"id":"adult-6","cat":"adult","kr":"분위기 한창 좋을 때 들으면 확 깨는 말은?","en":"What is the ultimate mood-killing line?"},
+{"id":"adult-7","cat":"adult","kr":"분위기 잡을 때 트는 노래, 제목 공개!","en":"Which song do you play to set the mood?"},
+{"id":"adult-8","cat":"adult","kr":"간지럽다고 하지만 사실 약한 부위는?","en":"Where do you say you are ticklish, but secretly have a weak spot?"},
+{"id":"adult-9","cat":"adult","kr":"야한 꿈에 뜻밖의 인물이 나온 적 있어? 초성만 공개!","en":"Ever had a spicy dream about someone unexpected? Initials only!"},
+{"id":"adult-10","cat":"adult","kr":"썸 단계에서 스킨십은 어디까지 OK?","en":"Before it is official, how far is okay?"},
+{"id":"adult-11","cat":"adult","kr":"잘 때 풀세트 잠옷 vs 티 한 장 vs 자연인?","en":"Sleepwear: full pajamas vs. just a T-shirt vs. nothing?"},
+{"id":"adult-12","cat":"adult","kr":"성격은 100점인데 속궁합 30점 vs 그 반대?","en":"Personality 100 with chemistry 30, or the other way around?"},
+{"id":"adult-13","cat":"adult","kr":"이성의 어디를 제일 먼저 봐? 거짓말하면 한 번 더!","en":"What do you check out first? Lie and you answer again!"},
+{"id":"adult-14","cat":"adult","kr":"위아래 속옷 세트로 맞춰 입은 날, 그날의 속셈은?","en":"On days you wear matching underwear, what are you planning?"},
+{"id":"adult-15","cat":"adult","kr":"19금 장면 보다가 가족한테 들킬 뻔한 적 있어?","en":"Ever almost got caught by family during a steamy scene?"},
+{"id":"adult-16","cat":"adult","kr":"원나잇, 가능 vs 절대 불가?","en":"One-night stands: possible vs. absolutely not?"},
+{"id":"adult-17","cat":"adult","kr":"나를 무장 해제시키는 스킨십 한 가지는?","en":"What touch instantly melts you?"},
+{"id":"adult-18","cat":"adult","kr":"애인이랑 둘이 떠난 여행, 숙소에서 제일 먼저 확인하는 건?","en":"On a couples’ trip, what do you check first in the room?"},
+{"id":"adult-19","cat":"adult","kr":"내 매력을 19금 영화 제목으로 표현한다면?","en":"Describe your charm as a steamy movie title."},
+{"id":"imagine-0","cat":"imagine","kr":"내일 아침 눈을 떴더니 한 가지 능력이 완벽해져 있다면, 어떤 능력이면 좋겠어요?","en":"If you woke up tomorrow having mastered one skill, what would you want it to be?","subKr":"그 능력으로 가장 먼저 할 일도 알려주세요.","subEn":"And what would you do with it first?"},
+{"id":"imagine-1","cat":"imagine","kr":"지금 당장 공항으로 가서 아무 비행기나 탈 수 있다면 어디로 떠날래요?","en":"If you could head to the airport right now and board any flight, where would you go?","subKr":"짐은 휴대폰과 지갑뿐이에요.","subEn":"You only have your phone and wallet."},
+{"id":"imagine-2","cat":"imagine","kr":"하루 동안 다른 사람의 직업으로 살아볼 수 있다면 무엇을 고를래요?","en":"If you could live one day in someone else’s job, which would you choose?","subKr":"잘 못해도 아무도 뭐라 하지 않아요.","subEn":"Nobody minds if you are terrible at it."},
+{"id":"imagine-3","cat":"imagine","kr":"시간 여행 티켓이 딱 한 장 있다면, 과거와 미래 중 어디로 갈래요?","en":"With a single time-travel ticket, would you go to the past or the future?","subKr":"구체적인 날짜까지 정하면 더 재미있어요.","subEn":"Bonus points for an exact date."},
+{"id":"imagine-4","cat":"imagine","kr":"내 인생이 영화로 만들어진다면 장르와 제목은 무엇일까요?","en":"If your life became a movie, what would its genre and title be?","subKr":"가장 먼저 떠오르는 첫 장면도 궁금해요.","subEn":"What would the opening scene be?"},
+{"id":"imagine-5","cat":"imagine","kr":"작은 가게를 하나 열어야 한다면 무엇을 파는 어떤 가게일까요?","en":"If you had to open a little shop, what would it be like and what would it sell?","subKr":"돈은 못 벌어도 괜찮다고 해볼게요.","subEn":"Let’s say it never has to make money."},
+{"id":"imagine-6","cat":"imagine","kr":"오늘 하루를 처음부터 다시 살 수 있다면 무엇을 다르게 할래요?","en":"If you could restart today from the beginning, what would you do differently?","subKr":"아무것도 안 바꾼다는 답도 좋아요.","subEn":"“Nothing at all” is a fine answer."},
+{"id":"imagine-7","cat":"imagine","kr":"옆 사람이 하루 동안 내 삶을 대신 산다면, 꼭 알려줘야 할 주의사항은?","en":"If the person next to you lived your life for a day, what must you warn them about?","subKr":"사소하고 구체적일수록 재미있어요.","subEn":"The smaller and more specific, the better."},
+{"id":"imagine-8","cat":"imagine","kr":"한 달 동안 휴대폰 없이 지내면 큰 상금을 준대요. 도전할래요?","en":"Someone offers you a big prize to go a month without your phone. Do you take it?","subKr":"가장 먼저 무너질 순간은 언제일까요?","subEn":"When would you be most likely to crack?"},
+{"id":"imagine-9","cat":"imagine","kr":"지금 이 테이블에 누구든 한 명 초대할 수 있다면 누구를 부를래요?","en":"If you could invite anyone to join this table right now, who would it be?","subKr":"살아 있는 사람도, 역사 속 인물도, 가상의 인물도 돼요.","subEn":"Living, historical, or fictional."},
+{"id":"imagine-10","cat":"imagine","kr":"동물과 하루만 대화할 수 있다면 어떤 동물에게 무엇을 물어볼래요?","en":"If you could talk to one animal for a day, which would it be and what would you ask?","subKr":"아마 솔직한 대답이 돌아올 거예요.","subEn":"Expect a brutally honest answer."},
+{"id":"imagine-11","cat":"imagine","kr":"우리가 함께 유튜브 채널을 연다면 어떤 채널이 될까요?","en":"If we all started a YouTube channel, what would it be about?","subKr":"첫 영상 제목까지 정해봐요.","subEn":"Come up with the first video title too."},
+{"id":"imagine-12","cat":"imagine","kr":"평생 한 계절에서만 살아야 한다면 어느 계절을 고를래요?","en":"If you had to live in one season forever, which would you pick?","subKr":"포기하기 가장 아쉬운 계절도 골라주세요.","subEn":"Which one would be hardest to give up?"},
+{"id":"imagine-13","cat":"imagine","kr":"10년 뒤의 내가 지금 이 자리에 나타난다면, 가장 먼저 무엇을 물어볼래요?","en":"If your self from ten years ahead appeared right here, what would you ask first?","subKr":"질문은 딱 하나만 할 수 있어요.","subEn":"You only get one question."},
+{"id":"imagine-14","cat":"imagine","kr":"무인도에 물건 세 개를 가져갈 수 있다면 무엇을 챙길래요?","en":"What three things would you take to a desert island?","subKr":"생존용품은 이미 있다고 해볼게요.","subEn":"Assume survival gear is already covered."},
+{"id":"imagine-15","cat":"imagine","kr":"오늘 이 만남에 이름을 붙인다면 뭐라고 부를래요?","en":"If you had to give today’s get-together a title, what would it be?","subKr":"노래 제목처럼, 혹은 드라마 회차 제목처럼.","subEn":"Like a song, or an episode of a show."}];
+const BASE_CATS = ['love', 'tmi', 'vote', 'balance', 'imagine'];
+const AVATARS = [
+  { id: 'ceo',    kr: '재벌 3세',     en: 'Heir',            pos: '10.5% 24.5%' },
+  { id: 'silver', kr: '냉미남',       en: 'Ice Prince',      pos: '36.8% 24.5%' },
+  { id: 'ace',    kr: '운동부 에이스', en: 'Team Ace',        pos: '63.2% 24.5%' },
+  { id: 'bob',    kr: '걸크러시',     en: 'Girl Crush',      pos: '89.5% 24.5%' },
+  { id: 'muse',   kr: '첫사랑',       en: 'First Love',      pos: '10.5% 53.5%' },
+  { id: 'idol',   kr: '센터 아이돌',   en: 'Idol Center',     pos: '36.8% 53.5%' },
+  { id: 'orc',    kr: '테토 오크',     en: 'Alpha Orc',       pos: '63.2% 53.5%' },
+  { id: 'elf',    kr: '신비 엘프',     en: 'Mystic Elf',      pos: '89.5% 53.5%' },
+  { id: 'vamp',   kr: '뱀파이어',     en: 'Vampire',         pos: '10.5% 82.5%' },
+  { id: 'fox',    kr: '구미호',       en: 'Nine-tailed Fox', pos: '36.8% 82.5%' },
+  { id: 'hacker', kr: '천재 해커',     en: 'Hacker',          pos: '63.2% 82.5%' },
+  { id: 'demon',  kr: '마왕',         en: 'Demon Lord',      pos: '89.5% 82.5%' },
+];
+const DEFAULT_AV = ['ceo', 'muse', 'orc', 'elf'];
+const avOf = (i) => AVATARS.find((a) => a.id === S.players[i].av);
+const GROUND = ['#7D2E3B', '#456345', '#A06A1C', '#3D5273'];
+const DEFAULT_NAMES = ['A', 'B', 'C', 'D'];
+const PASSES = 2, GAME_MS = 12000, REMATCH_MS = 5000, HOLES = 6, MAX_REMATCH = 2;
+const UNLUCKY = 0.2, PASS_COST = 0.3; // final score = answer average - 0.2 per answer - 0.3 per pass
+const ROUND_CHOICES = [5, 8, 12];
+const RATES = ['😴', '😐', '🙂', '😆', '🤯'];
+const PENALTIES = [
+  { e: '🍑', kr: '엉덩이로 이름 쓰기', en: 'Write your name with your butt' },
+  { e: '💳', kr: '오늘 계산하기', en: 'Pay the bill today' },
+  { e: '🤳', kr: '하루 동안 프사 친구들이 정하기', en: 'Friends pick your profile photo for a day' },
+  { e: '🎤', kr: '1분 동안 모든 말을 랩으로 하기', en: 'Rap everything you say for one minute' },
+  { e: '🫶', kr: '아이돌 엔딩 포즈 10초 유지하기', en: 'Hold an idol ending pose for 10 seconds' },
+  { e: '🙇', kr: '모임 끝날 때까지 존댓말만 쓰기', en: 'Speak only formally until the party ends' },
+  { e: '💐', kr: '한 명씩 눈 보고 10초 칭찬하기', en: 'Look at each friend and praise them for 10 seconds' },
+  { e: '🕺', kr: '친구들이 고른 노래로 30초 댄스', en: 'Dance 30 seconds to a song your friends pick' },
+];
+const KEY = 'table-talk-v3';
 
-      // --- TRUTH / TMI (16) ---
-      {
-        id: 33, cat: 'truth',
-        kr: '최근 1년 내 가장 충동적이거나 후회했던 소비는 무엇인가요?',
-        en: 'What is your most impulsive or regrettable purchase in the past year?',
-        subKr: '가격이나 물건 이름을 솔직하게 공개해 주세요.',
-        subEn: 'Confess the item—and the mood you bought it in.'
-      },
-      {
-        id: 34, cat: 'truth',
-        kr: '오늘 나오기 전 거울을 보며 가장 신경 썼던 포인트 하나는?',
-        en: 'What one detail did you spend the most effort on before leaving today?',
-        subKr: '옷, 향수, 헤어, 혹은 시간 맞추기?',
-        subEn: 'Outfit, scent, hair, or just arriving on time?'
-      },
-      {
-        id: 35, cat: 'truth',
-        kr: '내 핸드폰 사진첩에 가장 많이 저장되어 있는 사진 유형은 무엇인가요?',
-        en: 'What type of photo takes up the most space in your camera roll?',
-        subKr: '음식, 풍경, 셀카, 메모 캡처, 혹은 반려동물.',
-        subEn: 'Food, skies, selfies, screenshots, or pets?'
-      },
-      {
-        id: 36, cat: 'truth',
-        kr: '남들은 잘 모르는 나만의 귀여운(?) 혹은 의외의 버릇이 있다면?',
-        en: 'What is a quirky or unexpected habit most people don’t know you have?',
-        subKr: '여기선 웃으면서 고백해도 안전합니다.',
-        subEn: 'Safe space to confess!'
-      },
-      {
-        id: 37, cat: 'truth',
-        kr: '인생에서 가장 부끄러웠던 흑역사나 말실수 하나만 들려주세요.',
-        en: 'Share one of your funniest embarrassing moments or slips of the tongue.',
-        subKr: '이제는 웃으며 말할 수 있는 에피소드로요.',
-        subEn: 'One you can laugh about now.'
-      },
-      {
-        id: 38, cat: 'truth',
-        kr: '최근에 검색창에 가장 마지막으로 쳐본 검색어는 무엇인가요?',
-        en: 'What was the very last thing you searched on your phone?',
-        subKr: '혹시 오늘 만날 식당 이름일까요?',
-        subEn: 'Be honest—was it this restaurant?'
-      },
-      {
-        id: 39, cat: 'truth',
-        kr: '술이나 카페인을 마시면 평소와 가장 크게 달라지는 점은?',
-        en: 'What changes the most about you when you have alcohol or too much caffeine?',
-        subKr: '말수가 많아지나요, 솔직해지나요, 아니면 졸려지나요?',
-        subEn: 'Talkative, brutally honest, or sleepy?'
-      },
-      {
-        id: 40, cat: 'truth',
-        kr: '나는 사실 이성에게 “이럴 때” 의외로 쉽게 호감을 느낀다(금사빠 포인트)?',
-        en: 'What unexpectedly makes you crush on someone right away?',
-        subKr: '목소리, 손, 웃음소리, 작은 센스 등등.',
-        subEn: 'Voice, laugh, posture, or a tiny thoughtful gesture.'
-      },
-      {
-        id: 41, cat: 'truth',
-        kr: '밤에 잠 안 올 때 주로 하는 생각이나 몰래 보는 유튜브 주제는?',
-        en: 'What do you think about or secretly watch on YouTube when you can’t sleep?',
-        subKr: '알고리즘이 알고 있는 진짜 취향을 공개해 주세요.',
-        subEn: 'Expose what your algorithm truly knows about you.'
-      },
-      {
-        id: 42, cat: 'truth',
-        kr: '지금까지 살아오면서 들었던 말 중 가장 설레거나 기분 좋았던 멘트는?',
-        en: 'What is the most flattering or heart-fluttering line anyone has ever said to you?',
-        subKr: '그때의 상황도 살짝 덧붙여 주세요.',
-        subEn: 'Give a tiny bit of context too.'
-      },
-      {
-        id: 43, cat: 'truth',
-        kr: '혼자 있을 때만 먹는 나만의 최애 야식이나 기묘한 음식 조합은?',
-        en: 'What is your guilty-pleasure late-night snack or weird food combo when alone?',
-        subKr: '절대 판정하지 않을게요.',
-        subEn: 'No judgment zone!'
-      },
-      {
-        id: 44, cat: 'truth',
-        kr: '연락을 읽고도 일부러 나중에 답장할 때, 가장 흔한 이유는 무엇인가요?',
-        en: 'When you read a message and intentionally reply later, what is the usual reason?',
-        subKr: '귀찮음, 답장 고민, 에너지 방전 중에서요.',
-        subEn: 'Tired, overthinking the reply, or just busy?'
-      },
-      {
-        id: 45, cat: 'truth',
-        kr: '내 인생에서 가장 잘한 선택이라고 생각하는 ‘작은 용기’는 무엇이었나요?',
-        en: 'What small act of courage turned out to be one of your best choices?',
-        subKr: '먼저 건넨 인사, 갑작스러운 등록, 혹은 연락 한 통.',
-        subEn: 'Saying hi first, booking a trip, or sending a text.'
-      },
-      {
-        id: 46, cat: 'truth',
-        kr: '누구에게도 말 안 했지만, 사실 은근히 자신 있는 나의 숨은 장기는?',
-        en: 'What is a secret talent you are quietly confident about?',
-        subKr: '거창하지 않고 사소한 재능일수록 재미있어요.',
-        subEn: 'The smaller and more specific, the better.'
-      },
-      {
-        id: 47, cat: 'truth',
-        kr: '오늘 이 자리에 오기 전, 혹시 살짝 걱정했거나 기대했던 점이 있나요?',
-        en: 'Before coming here today, what was one tiny worry or expectation you had?',
-        subKr: '지금은 그 마음이 어떻게 바뀌었나요?',
-        subEn: 'And how does it feel right now?'
-      },
-      {
-        id: 48, cat: 'truth',
-        kr: '내가 좋아하는 사람에게만 슬쩍 보이는 나만의 시그널이 있다면?',
-        en: 'What subtle signal do you only show around someone you truly like?',
-        subKr: '상대방이 눈치챌 수 있게 힌트를 주세요!',
-        subEn: 'Give a hint so the other person can spot it!'
-      }
-    ];
+const T = {
+  kr: {
+    subtitle: '테이블 토크', desc: '두더지 꼴찌가 질문에 답하고, 친구들이 채점!\n최종 꼴찌는 벌칙 룰렛을 돌려요.', howLong: '몇 라운드?', rounds: (n) => `${n}`,
+    howMany: '몇 명이서 해요?', person: (n) => `${n}명`, name: (n) => `${n}번 이름`, change: '아바타 고르기', pickTitle: (n) => `${n}님 아바타`,
+    photoNote: '고른 아바타가 두더지로 튀어나와요.',
+    filter: '포함할 카테고리', cards: (n) => `${n}장`,
+    cats: { love: '연애', tmi: '폭로·TMI', vote: '지목', balance: '밸런스', imagine: '만약에', adult: '19금 🔥', custom: '나만의 질문' },
+    subs: { love: '눈치 보지 말고 솔직하게!', tmi: '빼지 말고 시원하게 공개!', vote: '한 명을 콕 집고, 이유까지 말해줘요.', balance: '무조건 하나만 골라야 해요.', adult: '곤란하면 패스해도 괜찮아요.', custom: '' },
+    customSummary: (n) => `나만의 질문 추가${n ? ` (${n}개)` : ''}`, customPh: '묻고 싶은 질문을 적어주세요', add: '추가', del: '삭제',
+    start: '시작하기', restart: '처음부터 새로 시작', resume: (n) => `이어하기 · ${n}라운드`,
+    footnote: 'Safari 공유 메뉴 → 홈 화면에 추가하면 앱처럼 쓸 수 있어요.',
+    quit: '그만하기', readyCta: '탭해서 준비!', ready: '준비 완료', rule: '친구 +1 · 내 아바타 −1', place: '폰을 테이블 가운데에 놓아주세요', rematch: '꼴찌 결정전!', go: '시작!',
+    paused: '게임이 멈췄어요. 다시 준비해 주세요.', tie: '꼴찌 동점! 5초 재대결!', lot: '또 동점이라 제비뽑기로 정했어요!',
+    resultTitle: (w, l) => `1등 ${w}님!\n이번 답변은 ${l}님`, point: (n) => `${n}점`, drawer: '카드 뽑기', answerer: '답변', toCard: '카드 뽑으러 가기',
+    round: (n, m) => (n === m ? '마지막 라운드!' : `${n} / ${m}라운드`), left: (a, b) => `남은 카드 ${a} / ${b}`,
+    shuffleHead: (w) => `${w}님이 폰을 흔들어\n카드를 섞어주세요!`, answerHead: (l) => `${l}님, 답해주세요!`, who: (l) => `답변: ${l}`,
+    backHint: '폰을 흔들거나\n카드를 탭해서 섞어주세요', draw: '탭해서 카드 섞고 뽑기', shakeOn: '흔들어서 섞기 켜기', shakeOk: '이제 흔들어서 섞을 수 있어요!', shakeFail: '흔들기를 쓸 수 없어요. 탭으로 뽑아주세요.',
+    next: '답변 완료 · 채점하기', pass: (n) => `패스하고 다시 뽑기 (−0.3점 · ${n}번 남음)`,
+    rateQ: (l) => `${l}님 답변, 몇 점?`, rateDone: '채점 완료! 다른 사람을 기다려요', rateBack: '카드 다시 보기', avg: '평균', nextRound: '다음 라운드', toFinal: '최종 결과 보기',
+    suspense: '최종 순위 발표!', duel: '두구두구두구…\n벌칙의 주인공은?', loserIs: (l) => `벌칙 당첨!\n${l}님 🎉`, exempt: '한 번도 안 걸려서 면제!', math: (a, c, p) => `평균 ${a} · 답변 ${c}번 −${(c * UNLUCKY).toFixed(1)}${p ? ` · 패스 ${p}번 −${(p * PASS_COST).toFixed(1)}` : ''}`,
+    spin: '벌칙 룰렛 돌리기', spinning: '돌아가는 중…', penalty: '벌칙 확정!', spinHint: '무엇이 나올까요?', again: '한 판 더!',
+    penSummary: (n) => `벌칙 목록 (${n}개)`, penPh: '새 벌칙을 적어주세요', penReset: '기본 벌칙 되돌리기', penMin: '벌칙은 두 개 이상 있어야 해요.', peek: '영문 보기', hide: '영문 닫기', toSetup: '설정으로 돌아가기',
+    minCat: '카테고리를 하나 이상 골라주세요.', deckReset: '카드를 다 봤어요! 덱을 새로 섞을게요.',
+    adultTitle: '모두 성인인가요?', adultBody: '19금 질문은 모두 성인이고\n다들 괜찮다고 할 때만 켜주세요.', adultYes: '네, 모두 성인', adultNo: '아니요',
+    sound: '효과음',
+  },
+  en: {
+    subtitle: 'Party card game', desc: 'Lose at whack-a-mole, answer, get scored!\nThe final loser spins the penalty wheel.', howLong: 'How many rounds?', rounds: (n) => `${n}`,
+    howMany: 'How many players?', person: (n) => `${n}`, name: (n) => `Player ${n} name`, change: 'Choose avatar', pickTitle: (n) => `${n}'s avatar`,
+    photoNote: 'Your avatar pops up as a mole.',
+    filter: 'Categories', cards: (n) => `${n} cards`,
+    cats: { love: 'Dating', tmi: 'Confess', vote: 'Point at', balance: 'This or that', imagine: 'What if', adult: '19+ 🔥', custom: 'My questions' },
+    subs: { love: 'Be honest!', tmi: 'No holding back!', vote: 'Pick one person and say why.', balance: 'You must choose one.', adult: 'You can always pass.', custom: '' },
+    customSummary: (n) => `Add your own questions${n ? ` (${n})` : ''}`, customPh: 'Type a question to ask', add: 'Add', del: 'Delete',
+    start: 'Start', restart: 'Start a new game', resume: (n) => `Resume · Round ${n}`,
+    footnote: 'Tip: use Safari Share → Add to Home Screen for an app-like feel.',
+    quit: 'Quit', readyCta: 'Tap when ready!', ready: 'Ready', rule: 'Friends +1 · Yourself −1', place: 'Put the phone in the middle of the table', rematch: 'Last-place playoff!', go: 'GO!',
+    paused: 'Game paused. Get ready again.', tie: 'Tied for last! 5-second rematch!', lot: 'Tied again, so we drew lots!',
+    resultTitle: (w, l) => `${w} wins!\n${l} has to answer`, point: (n) => `${n} pts`, drawer: 'Draws', answerer: 'Answers', toCard: 'Draw a card',
+    round: (n, m) => (n === m ? 'Final round!' : `Round ${n} / ${m}`), left: (a, b) => `Cards left ${a} / ${b}`,
+    shuffleHead: (w) => `${w}, shake the phone\nto shuffle!`, answerHead: (l) => `${l}, your answer!`, who: (l) => `To answer: ${l}`,
+    backHint: 'Shake the phone or\ntap the card to shuffle', draw: 'Tap to shuffle & draw', shakeOn: 'Turn on shake to shuffle', shakeOk: 'You can now shake to shuffle!', shakeFail: 'Shake is unavailable. Tap to draw instead.',
+    next: 'Done · Rate the answer', pass: (n) => `Pass & redraw (−0.3 · ${n} left)`,
+    rateQ: (l) => `Rate ${l}'s answer`, rateDone: 'Done! Waiting for the others', rateBack: 'Back to card', avg: 'Average', nextRound: 'Next round', toFinal: 'See final results',
+    suspense: 'Final ranking!', duel: 'Drumroll…\nWho gets the penalty?', loserIs: (l) => `Penalty goes to\n${l} 🎉`, exempt: 'Never had to answer: safe!', math: (a, c, p) => `Avg ${a} · ${c} answered −${(c * UNLUCKY).toFixed(1)}${p ? ` · ${p} passed −${(p * PASS_COST).toFixed(1)}` : ''}`,
+    spin: 'Spin the penalty wheel', spinning: 'Spinning…', penalty: 'Penalty decided!', spinHint: 'What will it be?', again: 'Play again!',
+    penSummary: (n) => `Penalties (${n})`, penPh: 'Type a new penalty', penReset: 'Restore default penalties', penMin: 'Keep at least two penalties.', peek: 'Peek Korean', hide: 'Hide Korean', toSetup: 'Back to setup',
+    minCat: 'Pick at least one category.', deckReset: 'Deck complete! Reshuffling.',
+    adultTitle: 'Is everyone an adult?', adultBody: 'Turn on 19+ questions only if everyone\nis an adult and is okay with it.', adultYes: 'Yes, all adults', adultNo: 'No',
+    sound: 'Sound',
+  },
+};
 
-    // =========================================================================
-    // 2. Bilingual UI Copy
-    // =========================================================================
-    const I18N = {
-      kr: {
-        subtitle: '테이블 토크',
-        setupDesc: '게임에서 이긴 사람이 카드를 섞고, 진 사람이 답하는 대화 카드',
-        labelA: '플레이어 A 닉네임',
-        labelB: '플레이어 B 닉네임',
-        placeholderA: '예: 세훈',
-        placeholderB: '예: 레이첼',
-        filterLabel: '포함할 카테고리',
-        cats: { deep: '깊은 대화', debate: '밸런스', truth: '진실/TMI' },
-        startBtn: '시작하기',
-        setupFootnote: 'Safari 공유 메뉴 → 홈 화면에 추가하면 앱처럼 쓸 수 있어요.',
-        roundBadge: (r) => `Round ${String(r).padStart(2, '0')}`,
-        miniTitle: '자, 그럼 시작하겠습니다!',
-        miniDesc: '각자 카드를 탭해 더 높은 숫자가 나온 사람이 승자예요.',
-        drawTie: '동점이에요! 다시 한 번 카드를 눌러주세요.',
-        drawResult: (w, l) => `${w}님 승리! 카드를 섞어 ${l}님에게 질문을 뽑아주세요.`,
-        toShuffle: '카드 섞으러 가기',
-        turnRoleShuffle: (w, l) => `섞는 사람: ${w} · 답할 사람: ${l}`,
-        turnHeadlineShuffle: (w) => `${w}님이 핸드폰을 흔들어\n카드를 섞어주세요!`,
-        turnHeadlineAnswer: (l) => `${l}님 차례예요`,
-        cardBackHint: '핸드폰을 흔들거나\n카드를 탭해서 섞어주세요',
-        tapShuffleBtn: '탭해서 카드 섞고 뽑기',
-        enableShakeBtn: 'iOS 흔들기(Shake) 감지 켜기',
-        shakeEnabled: 'SHAKE ON',
-        shakeReady: 'READY',
-        nextRoundBtn: '답변 완료 · 다음 게임',
-        counterLabel: '남은 카드',
-        drawnBy: (w) => `뽑은 사람: ${w}`,
-        answerBy: (l) => `답변: ${l}`,
-        peekOther: '영문 보기',
-        hideOther: '영문 닫기',
-        backToSetup: '설정으로 돌아가기',
-        toastMinCat: '최소 1개 이상의 카테고리를 선택해 주세요.',
-        toastShakeOn: '흔들기 감지가 활성화되었어요!',
-        toastShakeFail: '흔들기 권한을 사용할 수 없어 탭으로 진행합니다.',
-        toastReset: '모든 카드를 다 봤어요! 덱을 새로 섞을게요.',
-        toastShuffling: '카드를 섞는 중...',
-      },
-      en: {
-        subtitle: 'Brunch Card Game',
-        setupDesc: 'The winner shuffles the deck, and the loser answers the question.',
-        labelA: 'Player A Nickname',
-        labelB: 'Player B Nickname',
-        placeholderA: 'e.g., Sehun',
-        placeholderB: 'e.g., Rachel',
-        filterLabel: 'Categories',
-        cats: { deep: 'Deep Talk', debate: 'Balance', truth: 'Truth / TMI' },
-        startBtn: 'Start',
-        setupFootnote: 'Tip: Add to Home Screen via Safari Share menu for an app-like feel.',
-        roundBadge: (r) => `Round ${String(r).padStart(2, '0')}`,
-        miniTitle: "Let's get started!",
-        miniDesc: 'Each tap a card. The higher number wins this round.',
-        drawTie: "It's a tie! Tap again to redraw.",
-        drawResult: (w, l) => `${w} wins! Shuffle the deck and draw a question for ${l}.`,
-        toShuffle: 'Go to Shuffle',
-        turnRoleShuffle: (w, l) => `Shuffle: ${w} · Answer: ${l}`,
-        turnHeadlineShuffle: (w) => `${w}, shake the phone\nto shuffle the cards!`,
-        turnHeadlineAnswer: (l) => `${l}, your turn to answer!`,
-        cardBackHint: 'Shake the phone or\ntap the card to shuffle',
-        tapShuffleBtn: 'Tap to Shuffle & Draw',
-        enableShakeBtn: 'Enable iOS Shake Detection',
-        shakeEnabled: 'SHAKE ON',
-        shakeReady: 'READY',
-        nextRoundBtn: 'Done · Next Round',
-        counterLabel: 'Cards Left',
-        drawnBy: (w) => `Drawn by: ${w}`,
-        answerBy: (l) => `To answer: ${l}`,
-        peekOther: 'Peek Korean',
-        hideOther: 'Hide Korean',
-        backToSetup: 'Back to setup',
-        toastMinCat: 'Please select at least one category.',
-        toastShakeOn: 'Shake detection is now active!',
-        toastShakeFail: 'Motion permission unavailable. Use tap instead.',
-        toastReset: 'Deck complete! Reshuffling all cards.',
-        toastShuffling: 'Shuffling the deck...',
-      }
+const $ = (id) => document.getElementById(id);
+const t = () => T[S.lang];
+const S = {
+  lang: 'kr', sound: true, n: 2,
+  players: DEFAULT_AV.map((av) => ({ name: '', av })),
+  cats: new Set(BASE_CATS), custom: [], used: new Set(),
+  inGame: false, round: 1, passes: [PASSES, PASSES, PASSES, PASSES],
+  winner: null, loser: null, scores: null, card: null, flipped: false,
+  rounds: 8, ratings: [[], [], [], []], // per player: average rating of each answer
+  pens: PENALTIES.map((_, d) => ({ d })), // {d: default index} or {s: custom text}
+  final: null, // { order: [player...], pen: index into pens | null, shown: bool }
+};
+let screen = 'setup', token = 0, busy = false, peek = false, shakeOn = false, lastShake = 0, toastTimer;
+
+const nameOf = (i) => S.players[i].name.trim() || DEFAULT_NAMES[i];
+const everyone = () => [...Array(S.n).keys()];
+
+/* ---------- storage ---------- */
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ ...S, cats: [...S.cats], used: [...S.used], card: S.card && S.card.id }));
+    return true;
+  } catch (e) { return false; }
+}
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d) {
+      Object.assign(S, d, { cats: new Set(d.cats), used: new Set(d.used) });
+      // Saves from before avatars (or with an unknown one) get the default set; old photos are dropped
+      const ok = d.players.every((p) => AVATARS.some((a) => a.id === p.av));
+      S.players = d.players.map((p, i) => ({ name: p.name, av: ok ? p.av : DEFAULT_AV[i] }));
+      S.card = allQ().find((q) => q.id === d.card) || null;
+      S.flipped = Boolean(d.flipped && S.card);
+      if (!S.inGame) S.cats.delete('adult'); // ask again for each new gathering
+      if (!S.cats.size) S.cats = new Set(BASE_CATS);
+    } else {
+      const old = JSON.parse(localStorage.getItem('table-talk-v2')); // carry over custom questions
+      if (old && old.custom.length) { S.custom = old.custom.map((q) => ({ id: q.id, cat: 'custom', kr: q.kr })); S.cats.add('custom'); }
+    }
+  } catch (e) { /* no usable save */ }
+}
+
+/* ---------- small helpers ---------- */
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function face(a, px) {
+  const d = el('div', 'avatar');
+  if (px) d.style.width = d.style.height = `${px}px`;
+  d.style.backgroundPosition = a.pos;
+  return d;
+}
+const avatar = (i, px) => face(avOf(i), px);
+function toast(msg) {
+  $('toast').textContent = msg;
+  $('toast').style.opacity = 1;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').style.opacity = 0; }, 2200);
+}
+let ac;
+function beep(freq, to, dur = 0.09, type = 'square') {
+  if (!S.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+    o.type = type; o.frequency.setValueAtTime(freq, n); o.frequency.exponentialRampToValueAtTime(to, n + dur);
+    g.gain.setValueAtTime(0.07, n); g.gain.exponentialRampToValueAtTime(0.001, n + dur);
+    o.connect(g).connect(ac.destination); o.start(); o.stop(n + dur);
+  } catch (e) { /* audio unavailable */ }
+}
+const buzz = (p) => { if (navigator.vibrate) navigator.vibrate(p); };
+
+/* ---------- questions ---------- */
+function allQ() { return BANK.concat(S.custom); }
+function pool() { return allQ().filter((q) => S.cats.has(q.cat)); }
+
+/* ---------- screens ---------- */
+function show(name) {
+  screen = name;
+  for (const s of ['Setup', 'Result', 'Card', 'Final']) $('screen' + s).hidden = s.toLowerCase() !== name;
+  $('game').hidden = name !== 'game';
+  $('footer').hidden = name === 'setup';
+  window.scrollTo(0, 0);
+  render();
+}
+function render() {
+  const x = t();
+  document.documentElement.lang = S.lang === 'kr' ? 'ko' : 'en';
+  document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = x[e.dataset.t]; });
+  document.querySelectorAll('.lang').forEach((b) => {
+    const on = b.dataset.lang === S.lang;
+    b.classList.toggle('bg-charcoal', on); b.classList.toggle('text-ivory', on); b.classList.toggle('text-muted', !on);
+    b.setAttribute('aria-pressed', on);
+  });
+  $('soundBtn').textContent = S.sound ? '🔊' : '🔇';
+  $('soundBtn').setAttribute('aria-label', x.sound); $('soundBtn').setAttribute('aria-pressed', S.sound);
+  if (screen === 'setup') renderSetup();
+  if (screen === 'result') renderResult();
+  if (screen === 'card') renderCard();
+  if (screen === 'final') renderFinal();
+  save();
+}
+
+function chip(on, cls) {
+  return `${cls} rounded-xl border text-xs font-semibold transition active:scale-95 ${on ? 'border-burgundy bg-burgundy text-ivory' : 'border-sand bg-ivory/60 text-muted'}`;
+}
+function renderSetup() {
+  const x = t();
+  $('countBtns').replaceChildren(...[2, 3, 4].map((n) => {
+    const b = el('button', chip(S.n === n, 'px-4 py-2.5'), x.person(n));
+    b.type = 'button'; b.setAttribute('aria-pressed', S.n === n);
+    b.onclick = () => {
+      if (S.n === n) return;
+      S.n = n; S.winner = S.loser = S.scores = null; S.flipped = false; S.final = null; render(); // unfinished round no longer matches
     };
-
-    // =========================================================================
-    // 3. App State
-    // =========================================================================
-    const state = {
-      lang: 'kr',
-      playerA: '세훈',
-      playerB: '레이첼',
-      selectedCats: new Set(['deep', 'debate', 'truth']),
-      round: 1,
-      usedIds: new Set(),
-      currentCard: null,
-      shuffler: null, // Winner shuffles & draws
-      answerer: null, // Loser answers
-      drawA: null,
-      drawB: null,
-      cardFlipped: false,
-      isShuffling: false,
-      shakeEnabled: false,
-      lastShakeTime: 0,
-      peekOpen: false,
-      toastTimer: null,
+    return b;
+  }));
+  $('roundBtns').replaceChildren(...ROUND_CHOICES.map((n) => {
+    const b = el('button', chip(S.rounds === n, 'px-4 py-2.5'), x.rounds(n));
+    b.type = 'button'; b.setAttribute('aria-pressed', S.rounds === n);
+    b.onclick = () => { if (S.rounds !== n) { S.rounds = n; S.final = null; render(); } };
+    return b;
+  }));
+  $('players').replaceChildren(...everyone().map((i) => {
+    const box = el('div', 'flex flex-col items-center gap-2 rounded-2xl border border-sand bg-ivory/60 p-3');
+    const pick = el('button', 'flex flex-col items-center gap-1'); pick.type = 'button';
+    const av = avatar(i, 88); av.style.boxShadow = `0 0 0 3px ${GROUND[i]}`;
+    pick.append(av, el('span', 'mt-1 text-sm font-bold', avOf(i)[S.lang]), el('span', 'text-xs font-semibold text-burgundy underline underline-offset-4', x.change));
+    pick.onclick = () => openPicker(i);
+    const inp = el('input', 'w-full rounded-xl border border-sand bg-white px-2 py-2 text-center text-base font-medium placeholder:text-muted/60 focus:border-burgundy focus:outline-none');
+    inp.type = 'text'; inp.maxLength = 8; inp.value = S.players[i].name; inp.placeholder = DEFAULT_NAMES[i]; inp.setAttribute('aria-label', x.name(i + 1));
+    inp.oninput = () => { S.players[i].name = inp.value; save(); };
+    box.append(pick, inp);
+    return box;
+  }));
+  const cats = [...BASE_CATS, 'adult', ...(S.custom.length ? ['custom'] : [])];
+  $('cats').replaceChildren(...cats.map((c) => {
+    const on = S.cats.has(c);
+    const b = el('button', chip(on, 'px-1 py-3') + (c === 'custom' ? ' col-span-3' : ''), x.cats[c]);
+    b.type = 'button'; b.dataset.cat = c; b.setAttribute('aria-pressed', on);
+    b.onclick = () => {
+      if (on && S.cats.size === 1) return toast(x.minCat);
+      if (on) S.cats.delete(c);
+      else if (c === 'adult') return $('adultDlg').showModal();
+      else S.cats.add(c);
+      render();
     };
-
-    // =========================================================================
-    // 4. DOM References
-    // =========================================================================
-    const els = {
-      homeLogoBtn: document.getElementById('homeLogoBtn'),
-      headerSubtitle: document.getElementById('headerSubtitle'),
-      langKrBtn: document.getElementById('langKrBtn'),
-      langEnBtn: document.getElementById('langEnBtn'),
-
-      screenSetup: document.getElementById('screenSetup'),
-      screenMiniGame: document.getElementById('screenMiniGame'),
-      screenCard: document.getElementById('screenCard'),
-
-      setupDesc: document.getElementById('setupDesc'),
-      labelPlayerA: document.getElementById('labelPlayerA'),
-      labelPlayerB: document.getElementById('labelPlayerB'),
-      inputPlayerA: document.getElementById('inputPlayerA'),
-      inputPlayerB: document.getElementById('inputPlayerB'),
-      filterLabel: document.getElementById('filterLabel'),
-      totalDeckCount: document.getElementById('totalDeckCount'),
-      catChips: document.querySelectorAll('.cat-chip'),
-      startBtn: document.getElementById('startBtn'),
-      setupFootnote: document.getElementById('setupFootnote'),
-
-      roundBadge: document.getElementById('roundBadge'),
-      miniTitle: document.getElementById('miniTitle'),
-      miniDesc: document.getElementById('miniDesc'),
-      miniNameA: document.getElementById('miniNameA'),
-      miniNameB: document.getElementById('miniNameB'),
-      miniCardBtnA: document.getElementById('miniCardBtnA'),
-      miniCardBtnB: document.getElementById('miniCardBtnB'),
-      miniCardInnerA: document.getElementById('miniCardInnerA'),
-      miniCardInnerB: document.getElementById('miniCardInnerB'),
-      miniNumA: document.getElementById('miniNumA'),
-      miniNumB: document.getElementById('miniNumB'),
-      miniGameResult: document.getElementById('miniGameResult'),
-      miniGameResultText: document.getElementById('miniGameResultText'),
-      goShuffleBtn: document.getElementById('goShuffleBtn'),
-
-      turnRoleText: document.getElementById('turnRoleText'),
-      counterLabel: document.getElementById('counterLabel'),
-      counterValue: document.getElementById('counterValue'),
-      turnHeadline: document.getElementById('turnHeadline'),
-      cardStage: document.getElementById('cardStage'),
-      cardInner: document.getElementById('cardInner'),
-      cardBackBtn: document.getElementById('cardBackBtn'),
-      shakeStatusBadge: document.getElementById('shakeStatusBadge'),
-      cardBackHint: document.getElementById('cardBackHint'),
-      qCategory: document.getElementById('qCategory'),
-      qIndex: document.getElementById('qIndex'),
-      qMainText: document.getElementById('qMainText'),
-      qSubText: document.getElementById('qSubText'),
-      peekLangBtn: document.getElementById('peekLangBtn'),
-      qPeekText: document.getElementById('qPeekText'),
-      qDrawnBy: document.getElementById('qDrawnBy'),
-      qAnswerBy: document.getElementById('qAnswerBy'),
-
-      shuffleControls: document.getElementById('shuffleControls'),
-      tapShuffleBtn: document.getElementById('tapShuffleBtn'),
-      enableShakeBtn: document.getElementById('enableShakeBtn'),
-      answerControls: document.getElementById('answerControls'),
-      nextRoundBtn: document.getElementById('nextRoundBtn'),
-      backToSetupBtn: document.getElementById('backToSetupBtn'),
-
-      toast: document.getElementById('toast'),
+    return b;
+  }));
+  $('deckCount').textContent = x.cards(pool().length);
+  $('customSummary').textContent = x.customSummary(S.custom.length);
+  $('customInput').placeholder = x.customPh; $('customInput').setAttribute('aria-label', x.customPh);
+  $('customList').replaceChildren(...S.custom.map((q) => {
+    const li = el('li', 'flex items-center justify-between gap-2 py-1 text-xs');
+    const d = el('button', 'shrink-0 p-2 font-semibold text-burgundy', x.del); d.type = 'button';
+    d.onclick = () => {
+      S.custom = S.custom.filter((c) => c !== q);
+      if (S.card === q) { S.card = null; S.flipped = false; }
+      if (!S.custom.length) S.cats.delete('custom');
+      if (!S.cats.size) S.cats = new Set(BASE_CATS);
+      render();
     };
+    li.append(el('span', 'min-w-0 break-words', q.kr), d);
+    return li;
+  }));
+  $('penSummary').textContent = x.penSummary(S.pens.length);
+  $('penInput').placeholder = x.penPh; $('penInput').setAttribute('aria-label', x.penPh);
+  $('penReset').hidden = PENALTIES.every((_, d) => S.pens.some((p) => p.d === d));
+  $('penList').replaceChildren(...S.pens.map((p) => {
+    const li = el('li', 'flex items-center justify-between gap-2 py-1 text-xs');
+    const d = el('button', 'shrink-0 p-2 font-semibold text-burgundy', x.del); d.type = 'button';
+    d.onclick = () => {
+      if (S.pens.length <= 2) return toast(x.penMin);
+      S.pens = S.pens.filter((q) => q !== p); if (S.final) S.final.pen = null; render();
+    };
+    li.append(el('span', 'min-w-0 break-words', `${penEmoji(p)} ${penText(p)}`), d);
+    return li;
+  }));
+  $('resumeBtn').hidden = !S.inGame;
+  $('resumeBtn').textContent = S.round > S.rounds ? x.toFinal : x.resume(S.round);
+  $('startBtn').textContent = S.inGame ? x.restart : x.start;
+}
 
-    // =========================================================================
-    // 5. Helpers
-    // =========================================================================
-    function showToast(msg) {
-      els.toast.textContent = msg;
-      els.toast.classList.remove('opacity-0', 'translate-y-3');
-      els.toast.classList.add('opacity-100', 'translate-y-0');
-      if (state.toastTimer) clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(() => {
-        els.toast.classList.add('opacity-0', 'translate-y-3');
-        els.toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
+/* ---------- avatar picker ---------- */
+function openPicker(i) {
+  const x = t();
+  $('avatarTitle').textContent = x.pickTitle(nameOf(i));
+  $('avatarGrid').replaceChildren(...AVATARS.map((a) => {
+    const owner = everyone().find((k) => k !== i && S.players[k].av === a.id);
+    const b = el('button'); b.type = 'button'; b.dataset.av = a.id;
+    b.disabled = owner !== undefined; b.setAttribute('aria-pressed', S.players[i].av === a.id);
+    b.append(face(a, 82), el('span', '', a[S.lang]));
+    if (owner !== undefined) b.append(el('span', 'taken', nameOf(owner)));
+    b.onclick = () => {
+      // Someone not playing may hold it: swap, so nobody ends up with a duplicate later
+      const other = S.players.find((p, k) => k !== i && p.av === a.id);
+      if (other) other.av = S.players[i].av;
+      S.players[i].av = a.id; beep(600, 1000); $('avatarDlg').close(); render();
+    };
+    return b;
+  }));
+  $('avatarDlg').showModal();
+}
+$('avatarClose').onclick = () => $('avatarDlg').close();
+
+/* ---------- whack-a-mole ---------- */
+let G = null;
+function openGame(ids = everyone(), rematch = 0, base = null) {
+  token++;
+  G = { ids, rematch, base, state: 'ready', zones: [], dur: rematch ? REMATCH_MS : GAME_MS };
+  if (!rematch) { S.winner = S.loser = S.scores = null; S.flipped = false; S.card = null; }
+  // far side of the table is rotated 180 degrees; three players = two far, one near
+  const nFar = Math.floor(ids.length / 2) + (ids.length === 3 ? 1 : 0);
+  $('game').style.gridTemplateRows = ''; $('timeBar').hidden = false; $('quitBtn').textContent = t().quit; $('quitBtn').onclick = toSetup;
+  $('sideFar').replaceChildren(...ids.slice(0, nFar).map((i) => makeZone(i, nFar)));
+  $('sideNear').replaceChildren(...ids.slice(nFar).map((i) => makeZone(i, ids.length - nFar)));
+  setClock(G.dur); $('count').replaceChildren(); $('quitBtn').style.visibility = '';
+  show('game');
+}
+function makeZone(i, sharing) {
+  const x = t(), z = { i, score: 0, at: 0, ready: false, holes: [] };
+  const box = z.box = el('div', 'zone');
+  box.style.setProperty('--ground', GROUND[i]);
+  box.style.setProperty('--cols', sharing === 1 ? 3 : 2); box.style.setProperty('--rows', sharing === 1 ? 2 : 3);
+  const holes = el('div', 'holes');
+  for (let h = 0; h < HOLES; h++) {
+    const hole = el('div', 'hole'), pit = el('div', 'pit'), mole = el('div', 'mole');
+    const o = { hole, mole, who: null, until: 0, free: 0 };
+    pit.append(mole); hole.append(pit); holes.append(hole); z.holes.push(o);
+    hole.addEventListener('pointerdown', (e) => { e.preventDefault(); whack(z, o); });
+  }
+  const plate = el('div', 'plate'); z.scoreEl = el('span', 'score', '0');
+  plate.append(avatar(i, 30), el('span', 'min-w-0 truncate', nameOf(i)), z.scoreEl);
+  const cover = z.cover = el('button', 'cover'); cover.type = 'button';
+  z.cta = el('span', 'cta', x.readyCta);
+  cover.append(avatar(i, 64), el('strong', 'max-w-full truncate text-lg', nameOf(i)), el('span', 'text-xs font-semibold', G.rematch ? x.rematch : x.rule), z.cta);
+  if (!G.rematch) cover.append(el('span', 'text-[11px] opacity-80', S.round === 1 ? x.place : x.round(S.round, S.rounds)));
+  cover.addEventListener('pointerdown', () => ready(z));
+  cover.addEventListener('click', () => ready(z)); // keyboard
+  box.append(holes, plate, cover);
+  G.zones.push(z);
+  return box;
+}
+function ready(z) {
+  if (G.state !== 'ready' || z.ready) return;
+  z.ready = true; z.cover.classList.add('ready'); z.cta.textContent = t().ready; beep(500, 800);
+  if (G.zones.every((k) => k.ready)) countdown();
+}
+function countdown() {
+  G.state = 'count'; $('quitBtn').style.visibility = 'hidden';
+  const mine = token, x = t();
+  G.zones.forEach((z) => z.cover.remove());
+  ['3', '2', '1', x.go].forEach((c, k) => setTimeout(() => {
+    if (mine !== token) return;
+    const s = el('span', '', c); if (k === 3) s.style.fontSize = '72px';
+    $('count').replaceChildren(s); beep(k === 3 ? 900 : 450, k === 3 ? 1300 : 440, 0.15);
+    if (k === 3) { play(); setTimeout(() => { if (mine === token) $('count').replaceChildren(); }, 450); }
+  }, k * 700));
+}
+// One shared timetable, so every player gets the same number of friends and decoys
+function timetable(ms) {
+  const list = []; let at = 150, sinceSelf = 0;
+  while (at < ms - 450) {
+    const p = at / ms, self = sinceSelf >= 1 && (sinceSelf >= 5 || Math.random() < 0.28);
+    list.push({ at, self, life: 1050 - 330 * p });
+    sinceSelf = self ? 0 : sinceSelf + 1;
+    at += (560 - 210 * p) * (0.8 + Math.random() * 0.4);
+  }
+  return list;
+}
+function play() {
+  G.state = 'play'; G.t0 = performance.now(); G.plan = timetable(G.dur);
+  const mine = token;
+  (function frame() {
+    if (mine !== token || G.state !== 'play') return;
+    const now = performance.now() - G.t0;
+    for (const z of G.zones) for (const o of z.holes) if (o.who !== null && now > o.until) drop(o, now);
+    while (G.plan.length && G.plan[0].at <= now) spawn(G.plan.shift(), now);
+    setClock(G.dur - now);
+    if (now >= G.dur) return finish();
+    requestAnimationFrame(frame);
+  })();
+}
+function spawn(ev, now) {
+  for (const z of G.zones) {
+    const free = z.holes.filter((o) => o.who === null && now > o.free);
+    if (!free.length) continue;
+    const o = free[Math.floor(Math.random() * free.length)];
+    const others = everyone().filter((i) => i !== z.i);
+    o.who = ev.self ? z.i : others[Math.floor(Math.random() * others.length)];
+    o.until = now + ev.life;
+    o.mole.replaceChildren(avatar(o.who)); o.mole.className = 'mole up';
+  }
+}
+function drop(o, now) { o.who = null; o.free = now + 200; o.mole.classList.remove('up', 'hit'); }
+function whack(z, o) {
+  if (G.state !== 'play' || o.who === null) return;
+  const now = performance.now() - G.t0, bad = o.who === z.i;
+  if (now >= G.dur) return;
+  z.score += bad ? -1 : 1; z.at = now; z.scoreEl.textContent = z.score;
+  o.who = null; o.free = now + 320; o.mole.classList.add('hit');
+  setTimeout(() => o.mole.classList.remove('up', 'hit'), 130);
+  const p = el('div', 'pop' + (bad ? ' bad' : ''), bad ? '−1' : '+1');
+  o.hole.append(p); setTimeout(() => p.remove(), 600);
+  if (bad) { z.box.classList.remove('oops'); void z.box.offsetWidth; z.box.classList.add('oops'); beep(200, 90, 0.2, 'sawtooth'); buzz(80); }
+  else { beep(620, 1100); buzz(15); }
+}
+function setClock(ms) {
+  const s = Math.max(0, ms);
+  document.querySelectorAll('#strip .t').forEach((e) => { e.textContent = Math.ceil(s / 1000); });
+  $('timeBar').style.transform = `scaleX(${s / G.dur})`;
+  $('strip').classList.toggle('hurry', G.state === 'play' && s < 3500);
+}
+function finish() {
+  G.state = 'done'; beep(700, 200, 0.4);
+  const x = t(), g = G, mine = token;
+  // Higher score first; on equal scores, whoever got there earlier
+  const order = [...g.zones].sort((a, b) => b.score - a.score || a.at - b.at);
+  const low = order[order.length - 1].score;
+  let tied = order.filter((z) => z.score === low).map((z) => z.i);
+  const base = g.base || { winner: null, scores: Object.fromEntries(g.zones.map((z) => [z.i, z.score])) };
+  // The winner is settled unless every remaining candidate for first is also tied for last
+  if (base.winner === null && tied.length < g.zones.length) base.winner = order[0].i;
+  let lots = false;
+  if (tied.length > 1 && g.rematch >= MAX_REMATCH) {
+    lots = true;
+    const pick = tied[Math.floor(Math.random() * tied.length)];
+    if (base.winner === null) { const rest = tied.filter((i) => i !== pick); base.winner = rest[Math.floor(Math.random() * rest.length)]; }
+    tied = [pick];
+  }
+  setTimeout(() => {
+    if (mine !== token) return;
+    if (tied.length > 1) { toast(x.tie); return openGame(tied, g.rematch + 1, base); }
+    S.winner = base.winner; S.loser = tied[0]; S.scores = base.scores;
+    token++; show('result');
+    if (lots) toast(x.lot);
+  }, 1100);
+}
+function renderResult() {
+  const x = t();
+  $('resultTitle').textContent = x.resultTitle(nameOf(S.winner), nameOf(S.loser));
+  const rank = (i) => (i === S.winner ? -1 : i === S.loser ? 1 : 0);
+  const order = everyone().sort((a, b) => rank(a) - rank(b) || S.scores[b] - S.scores[a]);
+  $('ranking').replaceChildren(...order.map((i, k) => {
+    const li = el('li', `flex items-center gap-3 rounded-2xl border p-3 ${i === S.loser ? 'border-burgundy bg-burgundy/10' : 'border-sand bg-white'}`);
+    li.append(el('span', 'w-5 text-center text-lg font-bold', k + 1), avatar(i, 52), el('span', 'min-w-0 flex-1 truncate font-semibold', nameOf(i)));
+    const role = i === S.winner ? x.drawer : i === S.loser ? x.answerer : '';
+    if (role) li.append(el('span', 'shrink-0 rounded-full bg-burgundy px-2.5 py-1 text-xs font-semibold text-ivory', role));
+    li.append(el('span', 'shrink-0 text-sm font-bold', x.point(S.scores[i])));
+    return li;
+  }));
+  $('toCardBtn').textContent = x.toCard;
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && screen === 'game' && G && (G.state === 'play' || G.state === 'count')) { openGame(G.ids, G.rematch, G.base); toast(t().paused); }
+});
+
+/* ---------- question card ---------- */
+function openCard() { token++; busy = false; peek = false; show('card'); }
+function renderCard() {
+  const x = t(), all = pool(), q = S.card, up = S.flipped;
+  $('roundText').textContent = x.round(S.round, S.rounds);
+  $('leftText').textContent = x.left(all.filter((c) => !S.used.has(c.id)).length, all.length);
+  $('turnHeadline').textContent = up ? x.answerHead(nameOf(S.loser)) : x.shuffleHead(nameOf(S.winner));
+  // 19+ cards are shown with names only, never next to a face
+  $('turnFace').replaceChildren(...(up && q.cat === 'adult' ? [] : [avatar(up ? S.loser : S.winner, 60)]));
+  $('cardInner').classList.toggle('is-flipped', up);
+  $('cardBackBtn').inert = up;
+  $('shuffleControls').hidden = up; $('answerControls').hidden = !up;
+  $('shakeBtn').hidden = shakeOn || typeof DeviceMotionEvent === 'undefined';
+  if (up) {
+    const kr = S.lang === 'kr';
+    $('qCat').textContent = x.cats[q.cat];
+    $('qMain').textContent = kr ? q.kr : q.en || q.kr;
+    $('qSub').textContent = (kr ? q.subKr : q.subEn) || x.subs[q.cat] || '';
+    $('peekBtn').hidden = !q.en; $('peekBtn').textContent = peek ? x.hide : x.peek;
+    $('qPeek').hidden = !q.en || !peek; $('qPeek').textContent = kr ? q.en : q.kr;
+    $('qWho').textContent = x.who(nameOf(S.loser));
+  }
+  const left = S.passes[S.loser];
+  $('passBtn').textContent = x.pass(left); $('passBtn').disabled = left <= 0 || all.length < 2;
+}
+function draw() {
+  if (busy || S.flipped || screen !== 'card') return;
+  busy = true; buzz([30, 40, 30]); beep(300, 500, 0.3, 'triangle');
+  const st = $('cardStage'), mine = token;
+  st.classList.remove('animate-shuffle'); void st.offsetWidth; st.classList.add('animate-shuffle');
+  setTimeout(() => {
+    st.classList.remove('animate-shuffle');
+    if (mine !== token) return;
+    const all = pool(); let avail = all.filter((q) => !S.used.has(q.id));
+    if (!avail.length) {
+      all.forEach((q) => S.used.delete(q.id));
+      avail = all.filter((q) => all.length === 1 || q !== S.card);
+      toast(t().deckReset);
     }
+    S.card = avail[Math.floor(Math.random() * avail.length)];
+    S.used.add(S.card.id); S.flipped = true; busy = false; peek = false;
+    render();
+  }, 660);
+}
+$('cardBackBtn').onclick = $('drawBtn').onclick = draw;
+$('peekBtn').onclick = () => { peek = !peek; render(); };
+$('passBtn').onclick = () => {
+  if (busy || !S.flipped || S.passes[S.loser] <= 0) return;
+  S.passes[S.loser]--; S.flipped = false; render(); draw();
+};
+$('nextBtn').onclick = () => { if (S.flipped && !busy) openRating(); };
 
-    function showScreen(target) {
-      els.screenSetup.classList.add('hidden');
-      els.screenMiniGame.classList.add('hidden');
-      els.screenCard.classList.add('hidden');
-      target.classList.remove('hidden');
-      // Retrigger enter animation cleanly
-      target.classList.remove('screen-enter');
-      void target.offsetWidth;
-      target.classList.add('screen-enter');
-    }
-
-    function getPool() {
-      return QUESTIONS.filter((q) => state.selectedCats.has(q.cat));
-    }
-
-    function updateCounter() {
-      const pool = getPool();
-      const total = pool.length || QUESTIONS.length;
-      const played = Array.from(state.usedIds).filter((id) => {
-        const q = QUESTIONS.find((x) => x.id === id);
-        return q && state.selectedCats.has(q.cat);
-      }).length;
-      const remaining = Math.max(0, total - played);
-      els.counterValue.textContent = `${remaining} / ${total}`;
-      els.totalDeckCount.textContent = `${total} Cards`;
-    }
-
-    function applyLanguage() {
-      const t = I18N[state.lang];
-      document.documentElement.lang = state.lang === 'kr' ? 'ko' : 'en';
-
-      // Header lang buttons
-      if (state.lang === 'kr') {
-        els.langKrBtn.className = 'rounded-full px-3 py-1 text-xs font-semibold bg-charcoal text-ivory transition';
-        els.langEnBtn.className = 'rounded-full px-3 py-1 text-xs font-semibold text-muted hover:text-charcoal transition';
-      } else {
-        els.langEnBtn.className = 'rounded-full px-3 py-1 text-xs font-semibold bg-charcoal text-ivory transition';
-        els.langKrBtn.className = 'rounded-full px-3 py-1 text-xs font-semibold text-muted hover:text-charcoal transition';
-      }
-
-      els.headerSubtitle.textContent = t.subtitle;
-      els.setupDesc.textContent = t.setupDesc;
-      els.labelPlayerA.textContent = t.labelA;
-      els.labelPlayerB.textContent = t.labelB;
-      els.inputPlayerA.placeholder = t.placeholderA;
-      els.inputPlayerB.placeholder = t.placeholderB;
-      els.filterLabel.textContent = t.filterLabel;
-      els.startBtn.textContent = t.startBtn;
-      els.setupFootnote.textContent = t.setupFootnote;
-      els.backToSetupBtn.textContent = t.backToSetup;
-
-      els.catChips.forEach((chip) => {
-        const cat = chip.dataset.cat;
-        chip.textContent = t.cats[cat];
-        if (state.selectedCats.has(cat)) {
-          chip.className = 'cat-chip rounded-xl border border-burgundy bg-burgundy text-ivory px-2 py-2.5 text-xs font-semibold shadow-sm transition active:scale-95';
-        } else {
-          chip.className = 'cat-chip rounded-xl border border-sand bg-ivory/60 text-muted px-2 py-2.5 text-xs font-semibold hover:text-charcoal transition active:scale-95';
-        }
-      });
-
-      els.roundBadge.textContent = t.roundBadge(state.round);
-      els.miniTitle.textContent = t.miniTitle;
-      els.miniDesc.textContent = t.miniDesc;
-      els.goShuffleBtn.textContent = t.toShuffle;
-
-      els.counterLabel.textContent = t.counterLabel;
-      els.cardBackHint.innerHTML = t.cardBackHint.replace('\n', '<br />');
-      els.tapShuffleBtn.textContent = t.tapShuffleBtn;
-      els.enableShakeBtn.textContent = t.enableShakeBtn;
-      els.shakeStatusBadge.textContent = state.shakeEnabled ? t.shakeEnabled : t.shakeReady;
-      els.nextRoundBtn.textContent = t.nextRoundBtn;
-
-      if (state.shuffler && state.answerer) {
-        els.miniGameResultText.textContent = t.drawResult(state.shuffler, state.answerer);
-        els.turnRoleText.textContent = t.turnRoleShuffle(state.shuffler, state.answerer);
-        if (state.cardFlipped) {
-          els.turnHeadline.textContent = t.turnHeadlineAnswer(state.answerer);
-        } else {
-          els.turnHeadline.innerHTML = t.turnHeadlineShuffle(state.shuffler).replace('\n', '<br />');
-        }
-      }
-
-      if (state.currentCard) {
-        renderCardContent(state.currentCard);
-      }
-      updateCounter();
-    }
-
-    function drawRandomCard() {
-      const pool = getPool();
-      let available = pool.filter((q) => !state.usedIds.has(q.id));
-      if (available.length === 0) {
-        pool.forEach((q) => state.usedIds.delete(q.id));
-        available = pool;
-        showToast(I18N[state.lang].toastReset);
-      }
-      const picked = available[Math.floor(Math.random() * available.length)];
-      state.usedIds.add(picked.id);
-      state.currentCard = picked;
-      return picked;
-    }
-
-    function renderCardContent(card) {
-      const t = I18N[state.lang];
-      els.qCategory.textContent = t.cats[card.cat];
-      els.qIndex.textContent = `No. ${String(card.id).padStart(2, '0')}`;
-      els.qMainText.textContent = state.lang === 'kr' ? card.kr : card.en;
-      els.qSubText.textContent = state.lang === 'kr' ? card.subKr : card.subEn;
-      els.qPeekText.textContent = state.lang === 'kr' ? card.en : card.kr;
-      els.peekLangBtn.textContent = state.peekOpen ? t.hideOther : t.peekOther;
-      els.qPeekText.classList.toggle('hidden', !state.peekOpen);
-      els.qDrawnBy.textContent = t.drawnBy(state.shuffler);
-      els.qAnswerBy.textContent = t.answerBy(state.answerer);
-    }
-
-    // =========================================================================
-    // 6. Screen Flows
-    // =========================================================================
-    function openMiniGame() {
-      const t = I18N[state.lang];
-      state.drawA = null;
-      state.drawB = null;
-      state.shuffler = null;
-      state.answerer = null;
-
-      els.roundBadge.textContent = t.roundBadge(state.round);
-      els.miniNameA.textContent = state.playerA;
-      els.miniNameB.textContent = state.playerB;
-      els.miniNumA.textContent = '?';
-      els.miniNumB.textContent = '?';
-      els.miniCardInnerA.classList.remove('is-flipped');
-      els.miniCardInnerB.classList.remove('is-flipped');
-      els.miniGameResult.classList.add('hidden');
-      showScreen(els.screenMiniGame);
-    }
-
-    function resolveMiniGame() {
-      const t = I18N[state.lang];
-      if (state.drawA === state.drawB) {
-        showToast(t.drawTie);
-        setTimeout(() => {
-          state.drawA = null;
-          state.drawB = null;
-          els.miniCardInnerA.classList.remove('is-flipped');
-          els.miniCardInnerB.classList.remove('is-flipped');
-        }, 900);
-        return;
-      }
-
-      const winner = state.drawA > state.drawB ? state.playerA : state.playerB;
-      const loser = state.drawA > state.drawB ? state.playerB : state.playerA;
-
-      state.shuffler = winner;
-      state.answerer = loser;
-      els.miniGameResultText.textContent = t.drawResult(winner, loser);
-      els.miniGameResult.classList.remove('hidden');
-    }
-
-    function openCardScreen() {
-      const t = I18N[state.lang];
-      state.cardFlipped = false;
-      state.isShuffling = false;
-      state.peekOpen = false;
-      els.cardInner.classList.remove('is-flipped');
-      els.shuffleControls.classList.remove('hidden');
-      els.answerControls.classList.add('hidden');
-      els.qPeekText.classList.add('hidden');
-
-      els.turnRoleText.textContent = t.turnRoleShuffle(state.shuffler, state.answerer);
-      els.turnHeadline.innerHTML = t.turnHeadlineShuffle(state.shuffler).replace('\n', '<br />');
-
-      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function' && !state.shakeEnabled) {
-        els.enableShakeBtn.classList.remove('hidden');
-      } else {
-        els.enableShakeBtn.classList.add('hidden');
-      }
-
-      updateCounter();
-      showScreen(els.screenCard);
-    }
-
-    function triggerShuffleAndReveal() {
-      if (state.isShuffling || state.cardFlipped) return;
-      const t = I18N[state.lang];
-      state.isShuffling = true;
-      showToast(t.toastShuffling);
-
-      // Optional haptic nudge on supported devices
-      if (navigator.vibrate) {
-        navigator.vibrate([30, 40, 30]);
-      }
-
-      els.cardStage.classList.remove('animate-shuffle');
-      void els.cardStage.offsetWidth;
-      els.cardStage.classList.add('animate-shuffle');
-
-      setTimeout(() => {
-        els.cardStage.classList.remove('animate-shuffle');
-        const card = drawRandomCard();
-        state.peekOpen = false;
-        renderCardContent(card);
-
-        state.cardFlipped = true;
-        els.cardInner.classList.add('is-flipped');
-        els.turnHeadline.textContent = t.turnHeadlineAnswer(state.answerer);
-
-        els.shuffleControls.classList.add('hidden');
-        els.answerControls.classList.remove('hidden');
-        updateCounter();
-        state.isShuffling = false;
-      }, 660);
-    }
-
-    // =========================================================================
-    // 7. Device Motion (Shake Detection)
-    // =========================================================================
-    function handleDeviceMotion(event) {
-      if (els.screenCard.classList.contains('hidden')) return;
-      if (state.cardFlipped || state.isShuffling) return;
-
-      const acc = event.accelerationIncludingGravity;
-      if (!acc) return;
-
-      const magnitude = Math.sqrt(
-        (acc.x || 0) * (acc.x || 0) +
-        (acc.y || 0) * (acc.y || 0) +
-        (acc.z || 0) * (acc.z || 0)
-      );
-
-      const now = Date.now();
-      if (magnitude > 23 && now - state.lastShakeTime > 1200) {
-        state.lastShakeTime = now;
-        triggerShuffleAndReveal();
-      }
-    }
-
-    async function requestShakePermission() {
-      const t = I18N[state.lang];
-      try {
-        if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-          const res = await DeviceMotionEvent.requestPermission();
-          if (res === 'granted') {
-            window.addEventListener('devicemotion', handleDeviceMotion);
-            state.shakeEnabled = true;
-            els.shakeStatusBadge.textContent = t.shakeEnabled;
-            els.enableShakeBtn.classList.add('hidden');
-            showToast(t.toastShakeOn);
-          } else {
-            showToast(t.toastShakeFail);
-          }
-        } else {
-          window.addEventListener('devicemotion', handleDeviceMotion);
-          state.shakeEnabled = true;
-          els.shakeStatusBadge.textContent = t.shakeEnabled;
-          els.enableShakeBtn.classList.add('hidden');
-          showToast(t.toastShakeOn);
-        }
-      } catch (err) {
-        showToast(t.toastShakeFail);
-      }
-    }
-
-    // =========================================================================
-    // 8. Event Listeners
-    // =========================================================================
-    els.langKrBtn.addEventListener('click', () => {
-      state.lang = 'kr';
-      applyLanguage();
+/* ---------- rating ---------- */
+function openRating() {
+  token++;
+  const x = t(), who = S.loser, faces = S.card.cat !== 'adult'; // 19+ answers: names only here too
+  const raters = everyone().filter((i) => i !== who), votes = {};
+  G = { state: 'rate' };
+  const nFar = Math.floor(raters.length / 2) + (raters.length === 3 ? 1 : 0);
+  const zones = raters.map((i) => {
+    const box = el('div', 'zone'); box.style.setProperty('--ground', GROUND[i]);
+    const body = el('div', 'rate'), msg = el('strong', 'text-base leading-snug', x.rateQ(nameOf(who))), opts = el('div', 'opts');
+    RATES.forEach((e, k) => {
+      const b = el('button'); b.type = 'button'; b.append(el('div', 'text-xl', e), el('div', '', k + 1));
+      const vote = () => {
+        if (G.state !== 'rate') return;
+        votes[i] = k + 1; body.classList.add('done'); msg.textContent = x.rateDone; beep(500, 800);
+        if (raters.every((q) => votes[q])) { G.state = 'reveal'; const mine = token; setTimeout(() => { if (mine === token) reveal(); }, 600); }
+      };
+      b.addEventListener('pointerdown', vote); b.addEventListener('click', vote); // click = keyboard
+      opts.append(b);
     });
+    body.append(msg, opts);
+    const plate = el('div', 'plate');
+    if (faces) plate.append(avatar(i, 30));
+    plate.append(el('span', 'min-w-0 truncate', nameOf(i)));
+    box.append(body, plate);
+    return { i, box, body };
+  });
+  function reveal() {
+    const avg = raters.reduce((sum, i) => sum + votes[i], 0) / raters.length;
+    zones.forEach((z) => z.body.replaceChildren(el('div', 'text-5xl', RATES[votes[z.i] - 1]), el('div', 'big', votes[z.i])));
+    document.querySelectorAll('#strip .t').forEach((e) => { e.textContent = `${x.avg} ${avg.toFixed(1)}`; });
+    beep(avg >= 3 ? 600 : 400, avg >= 3 ? 1200 : 150, 0.35, 'triangle');
+    // Commit now, so leaving this screen cannot lose or repeat the score
+    S.ratings[who].push(avg); S.round++;
+    S.winner = S.loser = S.scores = null; S.card = null; S.flipped = false; S.final = null; save();
+    const over = S.round > S.rounds;
+    $('quitBtn').textContent = over ? x.toFinal : x.nextRound;
+    $('quitBtn').onclick = over ? openFinal : () => openGame();
+  }
+  $('sideFar').replaceChildren(...zones.slice(0, nFar).map((z) => z.box));
+  $('sideNear').replaceChildren(...zones.slice(nFar).map((z) => z.box));
+  $('game').style.gridTemplateRows = nFar ? '' : '0 48px 1fr';
+  $('count').replaceChildren(); $('timeBar').hidden = true; $('strip').classList.remove('hurry');
+  document.querySelectorAll('#strip .t').forEach((e) => { e.textContent = ''; });
+  $('quitBtn').style.visibility = '';
+  show('game');
+  $('quitBtn').textContent = x.rateBack; $('quitBtn').onclick = openCard;
+}
 
-    els.langEnBtn.addEventListener('click', () => {
-      state.lang = 'en';
-      applyLanguage();
-    });
+/* ---------- final ranking ---------- */
+function tally(i) {
+  const r = S.ratings[i], n = r.length, passed = PASSES - S.passes[i];
+  const avg = n ? r.reduce((a, b) => a + b, 0) / n : 0;
+  return { n, passed, avg, total: avg - n * UNLUCKY - passed * PASS_COST };
+}
+function rankAll() {
+  const v = everyone().map((i) => ({ i, ...tally(i), luck: Math.random() }));
+  // Never answered = exempt, ranked on top. Ties: more answers is unluckier, then a random draw.
+  return v.sort((a, b) => (a.n ? 1 : 0) - (b.n ? 1 : 0) || (Math.abs(b.total - a.total) > 1e-9 ? b.total - a.total : 0) || a.n - b.n || a.luck - b.luck).map((k) => k.i);
+}
+let step = 0, spinning = false;
+function openFinal() {
+  const mine = ++token; spinning = false;
+  if (!S.final) S.final = { order: rankAll(), pen: null, shown: false };
+  const m = S.final.order.length;
+  step = S.final.shown ? m : 0;
+  show('final'); drawWheel(0);
+  if (S.final.shown) return;
+  const go = () => {
+    if (mine !== token) return;
+    step = step < m - 2 ? step + 1 : m;
+    if (step === m) { S.final.shown = true; beep(300, 1400, 0.6, 'triangle'); buzz([60, 40, 160]); } else beep(500, 900, 0.15);
+    render(); if (step < m) wait();
+  };
+  const wait = () => {
+    if (step < m - 2) return setTimeout(go, 1500);
+    for (let k = 0; k < 12; k++) setTimeout(() => { if (mine === token) beep(140, 110, 0.07); }, k * 250); // drumroll
+    setTimeout(go, 3000);
+  };
+  wait();
+}
+function renderFinal() {
+  const x = t(), { order, pen } = S.final, m = order.length, done = step === m, loser = order[m - 1];
+  $('finalTitle').textContent = done ? x.loserIs(nameOf(loser)) : step === m - 2 ? x.duel : x.suspense;
+  $('duel').hidden = done || step < m - 2;
+  // Seat order, so the position gives nothing away
+  $('duel').replaceChildren(...order.slice(-2).sort((a, b) => a - b).map((i) => { const d = el('div'); d.append(avatar(i, 112), el('span', 'max-w-full truncate text-lg', nameOf(i))); return d; }));
+  $('finalList').replaceChildren(...order.slice(0, done ? m : step).map((i, k) => {
+    const r = tally(i), last = done && k === m - 1;
+    const li = el('li', `flex items-center gap-3 rounded-2xl border p-3 ${last ? 'border-burgundy bg-burgundy/10' : 'border-sand bg-white'}`);
+    const mid = el('div', 'min-w-0 flex-1');
+    mid.append(el('div', 'truncate font-semibold', nameOf(i)), el('div', 'break-keep text-xs leading-relaxed text-muted', r.n ? x.math(r.avg.toFixed(2), r.n, r.passed) : x.exempt));
+    li.append(el('span', 'w-5 text-center text-lg font-bold', k + 1), avatar(i, 48), mid);
+    if (r.n) li.append(el('span', 'shrink-0 text-lg font-bold', r.total.toFixed(2)));
+    return li;
+  }));
+  $('penBox').hidden = $('againBtn').hidden = !done;
+  if (!spinning) {
+    $('penText').textContent = pen === null ? x.spinHint : penText(S.pens[pen]);
+    $('spinBtn').textContent = pen === null ? x.spin : x.penalty;
+    $('spinBtn').disabled = pen !== null;
+  }
+}
+const penText = (p) => (p.s !== undefined ? p.s : PENALTIES[p.d][S.lang]);
+const penEmoji = (p) => (p.s !== undefined ? '✍️' : PENALTIES[p.d].e);
+const wheelAt = (rot) => { const n = S.pens.length; return Math.floor((((1 - rot) % 1 + 1) % 1) * n) % n; };
+// rot is in turns; the slice under the top pointer is wheelAt(rot)
+function drawWheel(rot) {
+  if (S.final.pen !== null && !spinning) rot = 1 - (S.final.pen + 0.5) / S.pens.length;
+  const c = $('wheel'), g = c.getContext('2d'), n = S.pens.length, R = 262, tau = Math.PI * 2;
+  g.setTransform(1, 0, 0, 1, 270, 270); g.clearRect(-270, -270, 540, 540);
+  g.rotate(rot * tau - tau / 4); g.textAlign = 'center'; g.textBaseline = 'middle';
+  const size = Math.min(76, 900 / n);
+  S.pens.forEach((p, k) => {
+    g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R, k / n * tau, (k + 1) / n * tau); g.closePath();
+    g.fillStyle = GROUND[n % 4 === 1 && k === n - 1 ? 1 : k % 4]; g.fill(); g.strokeStyle = '#FAF7F2'; g.lineWidth = 5; g.stroke();
+    g.save(); g.rotate((k + 0.5) / n * tau); g.translate(R * 0.7, 0); g.rotate(tau / 4); g.font = `${size}px sans-serif`; g.fillText(penEmoji(p), 0, 0); g.restore();
+  });
+  g.beginPath(); g.arc(0, 0, 34, 0, tau); g.fillStyle = '#FAF7F2'; g.fill();
+}
+$('spinBtn').onclick = () => {
+  if (spinning || S.final.pen !== null) return;
+  const n = S.pens.length, pick = Math.floor(Math.random() * n), mine = token;
+  const end = 7 - (pick + 0.2 + Math.random() * 0.6) / n, t0 = performance.now(); let last = -1;
+  spinning = true; $('spinBtn').disabled = true; $('spinBtn').textContent = t().spinning;
+  (function frame() {
+    if (mine !== token) return;
+    const p = Math.min(1, (performance.now() - t0) / 5000), rot = end * (1 - (1 - p) ** 3), at = wheelAt(rot);
+    drawWheel(rot);
+    if (at !== last) { last = at; $('penText').textContent = penText(S.pens[at]); beep(900, 700, 0.03); }
+    if (p < 1) return requestAnimationFrame(frame);
+    S.final.pen = pick; spinning = false; beep(400, 1600, 0.5, 'triangle'); buzz([80, 40, 200]);
+    renderFinal(); save();
+  })();
+};
+$('againBtn').onclick = () => $('startBtn').onclick();
 
-    els.catChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const cat = chip.dataset.cat;
-        if (state.selectedCats.has(cat)) {
-          if (state.selectedCats.size === 1) {
-            showToast(I18N[state.lang].toastMinCat);
-            return;
-          }
-          state.selectedCats.delete(cat);
-        } else {
-          state.selectedCats.add(cat);
-        }
-        applyLanguage();
-      });
-    });
+/* ---------- shake ---------- */
+function onMotion(e) {
+  const a = e.accelerationIncludingGravity; if (!a || screen !== 'card') return;
+  if (Math.hypot(a.x || 0, a.y || 0, a.z || 0) > 23 && Date.now() - lastShake > 1200) { lastShake = Date.now(); draw(); }
+}
+const askMotion = typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function';
+$('shakeBtn').onclick = async () => {
+  try {
+    if (await DeviceMotionEvent.requestPermission() !== 'granted') throw 0;
+    addEventListener('devicemotion', onMotion); shakeOn = true; render(); toast(t().shakeOk);
+  } catch (e) { toast(t().shakeFail); }
+};
+if (typeof DeviceMotionEvent !== 'undefined' && !askMotion) { addEventListener('devicemotion', onMotion); shakeOn = true; }
 
-    els.startBtn.addEventListener('click', () => {
-      const a = els.inputPlayerA.value.trim();
-      const b = els.inputPlayerB.value.trim();
-      state.playerA = a || (state.lang === 'kr' ? '세훈' : 'Player A');
-      state.playerB = b || (state.lang === 'kr' ? '레이첼' : 'Player B');
-      state.round = 1;
-      state.usedIds.clear();
-      state.currentCard = null;
-      openMiniGame();
-    });
+/* ---------- navigation ---------- */
+function toSetup() { token++; busy = false; spinning = false; show('setup'); }
+$('homeBtn').onclick = $('toSetupBtn').onclick = toSetup;
+$('startBtn').onclick = () => {
+  S.inGame = true; S.round = 1; S.used.clear(); S.ratings = [[], [], [], []]; S.final = null; S.passes = [PASSES, PASSES, PASSES, PASSES];
+  openGame();
+};
+$('resumeBtn').onclick = () => { if (S.round > S.rounds) openFinal(); else if (S.loser === null) openGame(); else openCard(); };
+$('toCardBtn').onclick = openCard;
+$('adultYes').onclick = () => { S.cats.add('adult'); $('adultDlg').close(); render(); };
+$('adultNo').onclick = () => $('adultDlg').close();
+$('soundBtn').onclick = () => { S.sound = !S.sound; render(); beep(600, 900); };
+document.querySelectorAll('.lang').forEach((b) => { b.onclick = () => { S.lang = b.dataset.lang; render(); }; });
+$('customForm').onsubmit = (e) => {
+  e.preventDefault();
+  const kr = $('customInput').value.trim(); if (!kr) return;
+  S.custom.push({ id: `c${Date.now()}`, cat: 'custom', kr }); S.cats.add('custom');
+  $('customInput').value = ''; render();
+};
 
-    els.miniCardBtnA.addEventListener('click', () => {
-      if (state.drawA !== null) return;
-      state.drawA = Math.floor(Math.random() * 13) + 1;
-      els.miniNumA.textContent = state.drawA;
-      els.miniCardInnerA.classList.add('is-flipped');
-      if (state.drawB !== null) {
-        setTimeout(resolveMiniGame, 420);
-      }
-    });
+$('penForm').onsubmit = (e) => {
+  e.preventDefault();
+  const s = $('penInput').value.trim(); if (!s) return;
+  S.pens.push({ s }); $('penInput').value = ''; if (S.final) S.final.pen = null; render();
+};
+$('penReset').onclick = () => { S.pens = [...PENALTIES.map((_, d) => ({ d })), ...S.pens.filter((p) => p.s !== undefined)]; if (S.final) S.final.pen = null; render(); };
 
-    els.miniCardBtnB.addEventListener('click', () => {
-      if (state.drawB !== null) return;
-      state.drawB = Math.floor(Math.random() * 13) + 1;
-      els.miniNumB.textContent = state.drawB;
-      els.miniCardInnerB.classList.add('is-flipped');
-      if (state.drawA !== null) {
-        setTimeout(resolveMiniGame, 420);
-      }
-    });
-
-    els.goShuffleBtn.addEventListener('click', openCardScreen);
-    els.cardBackBtn.addEventListener('click', triggerShuffleAndReveal);
-    els.tapShuffleBtn.addEventListener('click', triggerShuffleAndReveal);
-    els.enableShakeBtn.addEventListener('click', requestShakePermission);
-
-    els.peekLangBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      state.peekOpen = !state.peekOpen;
-      if (state.currentCard) renderCardContent(state.currentCard);
-    });
-
-    els.nextRoundBtn.addEventListener('click', () => {
-      state.round += 1;
-      openMiniGame();
-    });
-
-    els.backToSetupBtn.addEventListener('click', () => {
-      showScreen(els.screenSetup);
-    });
-
-    els.homeLogoBtn.addEventListener('click', () => {
-      showScreen(els.screenSetup);
-    });
-
-    // Attach passive shake listener for non-iOS browsers that allow it directly
-    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission !== 'function') {
-      window.addEventListener('devicemotion', handleDeviceMotion);
-      state.shakeEnabled = true;
-    }
-
-    // Initialize UI
-    applyLanguage();
-  </script>
+load();
+show('setup');
+</script>
 </body>
 </html>
